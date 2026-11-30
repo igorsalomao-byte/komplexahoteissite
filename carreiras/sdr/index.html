@@ -139,6 +139,8 @@ section{padding-block:96px;position:relative}
 .checks li::before{content:"";width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--grad) ;-webkit-mask:none;background-image:var(--grad),none}
 .checks li{position:relative}
 .checks li::after{content:"";position:absolute;left:7px;top:21px;width:8px;height:4px;border-left:2.4px solid #fff;border-bottom:2.4px solid #fff;transform:rotate(-45deg)}
+.rule{margin-top:22px;border-left:3px solid var(--accent);background:rgba(36,213,255,.06);border-radius:0 12px 12px 0;padding:14px 16px;font:500 16px/1.45 var(--font);color:#E8EEF6}
+.rule b{color:#fff;font-weight:800}
 .chart{padding:26px 26px 22px}
 .chart .k{font:700 11px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .bars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:end;height:324px;margin-top:18px;border-bottom:1px solid var(--line)}
@@ -231,7 +233,7 @@ section{padding-block:96px;position:relative}
 .vaga{font:600 13.5px/1.45 var(--font);color:var(--soft);background:rgba(36,213,255,.07);border:1px solid rgba(36,213,255,.3);border-radius:12px;padding:11px 14px;margin-bottom:22px}
 .vaga b{color:#fff}
 .qn{color:var(--accent);margin-right:6px}
-.note{border-left:3px solid var(--accent);background:rgba(36,213,255,.06);border-radius:0 12px 12px 0;padding:14px 16px;font:500 15px/1.5 var(--font);color:#E8EEF6}
+.fs .note{border-left:3px solid var(--accent);background:rgba(36,213,255,.06);border-radius:0 12px 12px 0;padding:14px 16px;font:500 15px/1.5 var(--font);color:#E8EEF6}
 .prog{display:flex;align-items:center;gap:12px;margin-bottom:26px}
 .prog .tr{flex:1;height:6px;border-radius:3px;background:#182a47;overflow:hidden}
 .prog .tr i{display:block;height:100%;width:33.3%;background:var(--grad);border-radius:3px;transition:width .5s var(--ease)}
@@ -450,29 +452,29 @@ fbq('track','PageView');
       <div>
         <span class="eb">02 · O dinheiro</span>
         <h2 class="rv" style="margin-top:12px">Seu salário tem piso. <b>Não tem teto.</b></h2>
-        <p class="lead rv">O fixo cai todo mês. O resto é você quem decide, no telefone.</p>
+        <p class="lead rv">O fixo cai todo mês. A comissão só vem quando você bate a meta.</p>
         <ul class="checks rv">
-          <li><div>Fixo garantido<span>Entra todo mês, batendo meta ou não.</span></div></li>
-          <li><div>Comissão por reunião realizada<span>Marcou, o dono apareceu, você recebe.</span></div></li>
-          <li><div>Comissão por venda<span>Toda venda que nasceu da sua ligação paga de novo.</span></div></li>
-          <li><div>Multiplicador acima da meta<span>Passou de 100%, cada reunião vale mais.</span></div></li>
+          <li><div>Fixo garantido<span>Entra todo mês.</span></div></li>
+          <li><div>Comissão por meta batida<span>Bateu os objetivos do mês, recebe. Não bateu, não recebe.</span></div></li>
+          <li><div>Sem teto<span>A comissão não tem limite. Quem vende mais, ganha mais.</span></div></li>
           <li><div>Prêmio em dinheiro para o melhor do mês<span>O melhor SDR do mês leva a Chave de Ouro e o prêmio.</span></div></li>
         </ul>
+        <p class="rule rv"><b>A regra:</b> dois meses sem bater a meta, você está fora. Aqui ninguém fica de enfeite.</p>
       </div>
       <div class="card chart rv">
-        <p class="k">Como o seu ganho cresce no mês</p>
+        <p class="k">Como o seu ganho funciona no mês</p>
         <div class="bars">
-          <div class="col"><i class="cm" style="height:26px;--d:.25s"></i><i class="fx" style="--d:.1s"></i></div>
-          <div class="col"><i class="ac" style="height:24px;--d:.55s"></i><i class="cm" style="height:92px;--d:.4s"></i><i class="fx" style="--d:.2s"></i></div>
-          <div class="col"><span class="crown">Sem teto ↑</span><i class="ac" style="height:72px;--d:.85s"></i><i class="cm" style="height:142px;--d:.6s"></i><i class="fx" style="--d:.3s"></i></div>
+          <div class="col"><i class="fx" style="--d:.1s"></i></div>
+          <div class="col"><i class="cm" style="height:110px;--d:.4s"></i><i class="fx" style="--d:.2s"></i></div>
+          <div class="col"><span class="crown">Sem teto ↑</span><i class="ac" style="height:80px;--d:.85s"></i><i class="cm" style="height:110px;--d:.6s"></i><i class="fx" style="--d:.3s"></i></div>
         </div>
         <div class="blabels">
-          <div><b>Cumpre tabela</b><span>Fica perto do fixo</span></div>
-          <div><b>Bate a meta</b><span>Comissão cheia</span></div>
-          <div><b>Passa de 150%</b><span>Comissão multiplicada</span></div>
+          <div><b>Abaixo da meta</b><span>Só o fixo</span></div>
+          <div><b>Bate a meta</b><span>Fixo + comissão</span></div>
+          <div><b>Passa da meta</b><span>Comissão sem limite</span></div>
         </div>
-        <div class="legend"><span><i style="background:#24365A"></i>Fixo</span><span><i style="background:#1670C3"></i>Comissão</span><span><i style="background:#24D5FF"></i>Multiplicador</span></div>
-        <p class="note">Ilustração de como a comissão funciona. Os valores você vê na entrevista, com a tabela na mão.</p>
+        <div class="legend"><span><i style="background:#24365A"></i>Fixo</span><span><i style="background:#1670C3"></i>Comissão</span><span><i style="background:#24D5FF"></i>Acima da meta</span></div>
+        <p class="note">Ilustração de como funciona. Os valores e as metas você vê na entrevista.</p>
       </div>
     </div>
   </div>
@@ -745,7 +747,7 @@ fbq('track','PageView');
     <div class="sh"><h2 class="rv">Antes que <b>você pergunte.</b></h2><span class="eb">Dúvidas</span></div>
     <div class="faq">
       <details><summary>Preciso ter experiência com vendas?</summary><p>Não. A gente entrega o script, a lista e o treinamento desde o primeiro dia. O que a gente não consegue ensinar é vontade de vencer.</p></details>
-      <details><summary>Quanto eu vou ganhar?</summary><p>Um fixo todo mês, mais comissão por reunião realizada e por venda. Não existe teto. Na entrevista você vê a tabela completa e faz a conta de quanto quer ganhar.</p></details>
+      <details><summary>Quanto eu vou ganhar?</summary><p>Um fixo todo mês e comissão quando você bate as metas do mês, sem teto. Dois meses seguidos sem bater a meta, você está fora. Na entrevista você vê os valores e as metas.</p></details>
       <details><summary>Dá para trabalhar de casa?</summary><p>Não. A vaga é 100% presencial, no Jardim Aquarius, em São José dos Campos. Time de vendas forte se constrói lado a lado.</p></details>
       <details><summary>Quanto tempo leva a seleção?</summary><p>Até dez dias. São quatro etapas: formulário, áudio, uma ligação nossa e a entrevista com o dia de prova no escritório.</p></details>
     </div>
