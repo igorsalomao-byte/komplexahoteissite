@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vaga de SDR (vendedor) sem teto de comissão | Komplexa Hotéis</title>
-<meta name="description" content="Vaga para SDR (vendedor) presencial no Jardim Aquarius, São José dos Campos. Fixo garantido + comissão sem teto. Não precisa de experiência. Precisa odiar perder.">
+<meta name="description" content="Vaga para SDR (vendedor) presencial no Jardim Aquarius, São José dos Campos. Fixo garantido + comissão sem teto. Pra quem tem sangue no olho.">
 <meta property="og:title" content="Vaga de vendedor sem teto de comissão. Pra quem tem sangue no olho.">
-<meta property="og:description" content="Não precisa de experiência. Precisa odiar perder. Presencial em São José dos Campos.">
+<meta property="og:description" content="Fixo garantido + comissão sem teto. Presencial em São José dos Campos.">
 <meta property="og:image" content="https://komplexahoteis.com/carreiras/sdr/assets/escritorio.jpg">
 <meta property="og:url" content="https://komplexahoteis.com/carreiras/sdr/">
 <meta property="og:type" content="website">
@@ -54,7 +54,11 @@ h2{font:800 clamp(30px,4.3vw,50px)/1.06 var(--font);letter-spacing:-.03em;color:
 .hero{position:relative;background:radial-gradient(900px 520px at 88% 8%,var(--glow2),transparent 62%),radial-gradient(560px 360px at 4% 100%,var(--glow),transparent 62%)}
 .hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center;padding-block:64px 84px}
 .hero h1{margin:20px 0 0;font-size:clamp(36px,4.6vw,58px)}
-.kick{font:400 clamp(24px,2.6vw,32px)/1.1 var(--display);letter-spacing:.04em;color:#B9D6F2;margin-top:16px}
+/* sangue no olho: o vermelho escorre da esquerda para a direita e depois pulsa como batimento */
+.hero h1 b.blood{display:inline;background-image:linear-gradient(90deg,#FF3B30 0%,#E0102E 45%,#FF4D3D 50%,#5E7FA8 50.5%,#5E7FA8 100%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bleed 1.5s cubic-bezier(.65,0,.35,1) .5s forwards,beat 2.8s ease-in-out 2.1s infinite}
+@keyframes bleed{to{background-position:0 0}}
+@keyframes beat{0%,28%,100%{filter:drop-shadow(0 0 0 rgba(255,40,40,0))}8%{filter:drop-shadow(0 0 14px rgba(255,40,40,.75))}15%{filter:drop-shadow(0 0 3px rgba(255,40,40,.25))}21%{filter:drop-shadow(0 0 18px rgba(255,40,40,.85))}}
+@media (prefers-reduced-motion:reduce){.hero h1 b.blood{animation:none;background-position:0 0}}
 .hero .lead b{color:#fff;font-weight:700}
 .cta-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}
 .cta-row small{color:var(--muted);font-size:14px;line-height:1.4}
@@ -371,8 +375,7 @@ fbq('track','PageView');
   <div class="wrap">
     <div>
       <span class="badge">Vaga aberta · <b>SDR (vendedor)</b> · Presencial em São José dos Campos</span>
-      <h1>Vaga de vendedor sem teto de comissão. <b>Pra quem tem sangue no olho.</b></h1>
-      <p class="kick">Não precisa de experiência. Precisa odiar perder.</p>
+      <h1>Vaga de vendedor sem teto de comissão. <b class="blood">Pra quem tem sangue no olho.</b></h1>
       <p class="lead">A Komplexa está montando um time comercial para ligar para todas as pousadas e hotéis do Brasil. <b>Fixo garantido, comissão sem teto e ranking na parede.</b> A gente ensina a vender. A fome você traz de casa.</p>
       <div class="cta-row">
         <a class="btn" href="#candidatura">Quero entrar no time →</a>
