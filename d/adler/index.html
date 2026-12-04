@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pousada Adler · Como vai funcionar</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pousada Adler · Como vai funcionar">
+<meta property="og:description" content="Passo a passo do que a Komplexa vai fazer na Adler nos próximos 3 meses, o que está incluso e quanto custa.">
+<meta property="og:image" content="https://komplexahoteis.com/d/adler/og.jpg">
+<meta property="og:url" content="https://komplexahoteis.com/d/adler/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800;900&family=Work+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E1E35; --navy2:#0A1526; --deep:#060E1A; --blue:#1670C3; --cyan:#24D5FF;
+  --paper:#F6F3EE; --ink:#0E1E35; --muted:#5B6678; --line:#E2DCD2; --wa:#1FA855;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Work Sans",system-ui,sans-serif;font-size:19px;line-height:1.55;color:var(--ink);background:var(--deep)}
+img,video{display:block;max-width:100%}
+.page{container-type:inline-size;max-width:540px;margin:0 auto;background:var(--paper);overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.5)}
+section{padding:64px 24px;position:relative}
+.dark{background:var(--navy);color:#fff}
+.deep{background:var(--deep);color:#fff}
+h1,h2,h3{font-family:"Exo 2",sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:34px;margin-bottom:18px}
+h3{font-size:22px;margin-bottom:6px}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:0}
+.dark .serif,.deep .serif{color:var(--cyan)}
+.light .serif{color:var(--blue)}
+p{margin-bottom:14px}
+p.lead{font-size:21px}
+.dark p,.deep p{color:#D7DEE9}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:"Exo 2";font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.kicker b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cyan);color:var(--navy);font-size:17px;letter-spacing:0}
+.light .kicker{color:var(--blue)}
+.light .kicker b{background:var(--navy);color:#fff}
+.dark .kicker,.deep .kicker{color:var(--cyan)}
+
+/* capa */
+.capa{padding:0;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#000}
+.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
+.capa:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,26,.25) 0%,rgba(6,14,26,0) 30%,rgba(6,14,26,.85) 62%,var(--navy) 100%)}
+.capa .cin{position:relative;z-index:1;padding:0 24px 44px}
+.capa h1{font-size:44px;margin:10px 0 16px}
+.capa .para{font-family:"Exo 2";font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.capa p{font-size:20px;color:#E4EAF3}
+.scroll{display:flex;align-items:center;gap:10px;margin-top:24px;font-size:16px;color:#AFC0D6}
+.scroll i{width:26px;height:40px;border:2px solid #AFC0D6;border-radius:14px;position:relative}
+.scroll i:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--cyan);animation:dn 1.6s ease-in-out infinite}
+@keyframes dn{0%{transform:translateY(0);opacity:1}80%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+
+/* vídeo da creator */
+.vlog{position:relative;width:78%;margin:26px auto 22px;border-radius:26px;overflow:hidden;border:6px solid #1B2C48;background:#000;aspect-ratio:9/16}
+.vlog video{width:100%;height:100%;object-fit:cover}
+.vlog .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.25);cursor:pointer;border:0;width:100%}
+.vlog .play span{width:84px;height:84px;border-radius:50%;background:var(--cyan);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.vlog .play span:before{content:"";border-left:26px solid var(--navy);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
+.vlog .play em{position:absolute;bottom:22px;font-style:normal;font-family:"Exo 2";font-weight:700;font-size:16px;background:rgba(6,14,26,.8);padding:8px 14px;border-radius:30px}
+.parado{display:flex;gap:14px;align-items:flex-start;background:#132744;border-left:4px solid var(--cyan);padding:16px 18px;border-radius:6px;font-size:18px;color:#E4EAF3}
+
+/* caminho */
+.trilha{position:relative;margin-top:28px}
+.trilha:before{content:"";position:absolute;left:31px;top:30px;bottom:30px;width:3px;background:repeating-linear-gradient(180deg,var(--blue) 0 10px,transparent 10px 18px)}
+.passo{display:flex;gap:18px;align-items:center;margin-bottom:22px;position:relative}
+.passo .ic{flex:none;width:64px;height:64px;border-radius:18px;background:var(--navy);display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(14,30,53,.18)}
+.passo .ic svg{width:32px;height:32px;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.passo.fim .ic{background:var(--wa)}
+.passo.fim .ic svg{stroke:#fff}
+.passo strong{display:block;font-family:"Exo 2";font-weight:800;font-size:21px;line-height:1.15}
+.passo span{font-size:17px;color:var(--muted)}
+
+/* anúncios */
+.ads{display:flex;flex-direction:column;gap:30px;margin-top:28px}
+.ad{display:flex;gap:16px;align-items:center}
+.ad:nth-child(2){flex-direction:row-reverse}
+.phone{flex:none;width:62%;background:#fff;border-radius:22px;border:7px solid #111;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);color:#111}
+.phone .top{display:flex;align-items:center;gap:8px;padding:9px 10px}
+.phone .av{width:28px;height:28px;border-radius:50%;background:url(assets/f7.jpg) center/cover;border:2px solid var(--cyan)}
+.phone .nm{font-weight:700;font-size:13px;line-height:1.1}
+.phone .nm small{display:block;font-weight:400;font-size:11px;color:#666}
+.phone video{width:100%;aspect-ratio:4/5;object-fit:cover;background:#ccc}
+.phone .cta{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;background:#EEF6FF;font-weight:700;font-size:13px;color:var(--blue)}
+.phone .cta i{font-style:normal;background:var(--wa);color:#fff;border-radius:6px;padding:5px 8px;font-size:11px;white-space:nowrap}
+.phone .cap{padding:8px 10px 11px;font-size:12px;line-height:1.35}
+.ad .txt strong{display:block;font-family:"Exo 2";font-weight:800;font-size:20px;color:#fff;line-height:1.15;margin-bottom:4px}
+.ad .txt span{font-size:16px;color:#B9C6D8;line-height:1.4;display:block}
+.ad .txt b{display:block;font-family:"Exo 2";color:var(--cyan);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+
+/* mapa */
+.mapa{margin:24px -8px 8px}
+.mapa svg{width:100%;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chips span{background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:7px 14px;font-size:16px;font-weight:600}
+
+/* whatsapp */
+.wa{background:#E9E2D8;border-radius:24px;border:7px solid #111;overflow:hidden;margin:24px 0 18px;box-shadow:0 18px 40px rgba(14,30,53,.25)}
+.wa .hd{background:#0F5C4C;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px}
+.wa .hd .av{width:38px;height:38px;border-radius:50%;background:#C9D6E3;display:grid;place-items:center;color:#0F5C4C;font-weight:800;font-family:"Exo 2"}
+.wa .hd b{display:block;font-size:16px}
+.wa .hd small{font-size:13px;opacity:.8}
+.wa .body{padding:16px 12px;display:flex;flex-direction:column;gap:9px;font-size:16px;line-height:1.4}
+.msg{max-width:84%;padding:9px 12px 18px;border-radius:12px;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.msg small{position:absolute;right:9px;bottom:3px;font-size:11px;color:#6D7A86}
+.in{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+.out{align-self:flex-end;background:#D7F8C8;border-top-right-radius:2px}
+.tag{align-self:center;font-size:13px;background:#FFF3C4;color:#5A4A12;padding:5px 12px;border-radius:8px;font-weight:600}
+.reserva{align-self:center;background:var(--navy);color:#fff;font-family:"Exo 2";font-weight:800;font-size:16px;padding:9px 16px;border-radius:30px;margin-top:4px}
+.reserva:before{content:"✓ ";color:var(--cyan)}
+.nota{display:flex;gap:12px;font-size:17px;color:var(--muted);background:#fff;padding:14px 16px;border-radius:10px;border:1.5px solid var(--line)}
+.nota b{color:var(--ink)}
+
+/* perfil */
+.perfil{background:#fff;color:#111;border-radius:24px;border:7px solid #111;overflow:hidden;margin:24px 0 10px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.perfil .p1{display:flex;align-items:center;gap:16px;padding:16px 14px 8px}
+.perfil .foto{width:74px;height:74px;border-radius:50%;background:url(assets/f7.jpg) center/cover;border:3px solid var(--cyan);flex:none}
+.perfil .nums{display:flex;gap:16px;font-size:13px;text-align:center;line-height:1.2}
+.perfil .nums b{display:block;font-size:16px}
+.perfil .bio{padding:2px 14px 10px;font-size:14px;line-height:1.4}
+.perfil .bio b{font-size:15px}
+.perfil .btns{display:flex;gap:6px;padding:0 14px 12px}
+.perfil .btns span{flex:1;text-align:center;background:#EFEFEF;border-radius:8px;padding:7px 0;font-size:13px;font-weight:700}
+.perfil .btns span.w{background:var(--wa);color:#fff}
+.perfil .dest{display:flex;gap:12px;padding:4px 14px 14px;overflow:hidden}
+.perfil .dest div{text-align:center;font-size:11px;width:56px;flex:none}
+.perfil .dest i{display:block;width:56px;height:56px;border-radius:50%;border:2px solid #ddd;background-size:cover;background-position:center;margin-bottom:4px}
+.perfil .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.perfil .grid i{aspect-ratio:4/5;background-size:cover;background-position:center}
+.mark{position:relative}
+.mk{text-decoration:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--cyan);color:var(--navy);font-family:"Exo 2";font-weight:800;font-size:13px;font-style:normal;vertical-align:middle;box-shadow:0 0 0 3px rgba(36,213,255,.3)}
+.perfil .bio{position:relative}.perfil .bio .mk{position:absolute;right:12px;top:4px}
+.perfil .btns{align-items:center}
+.perfil .dest{position:relative}.perfil .dest .mk{position:absolute;right:8px;top:-14px}
+.legenda{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:12px;font-size:17px;color:#D7DEE9}
+.legenda li{display:flex;gap:12px;align-items:flex-start}.legenda .mk{flex:none;margin-top:2px}
+.legenda b{color:#fff}
+
+/* quem faz o quê */
+.duas{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:24px}
+.col{border-radius:16px;padding:18px 16px}
+.col h3{font-size:19px;margin-bottom:12px}
+.col ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.35}
+.col li{display:flex;gap:8px}
+.col li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;margin-top:7px}
+.col.k{background:var(--navy);color:#fff}
+.col.k h3{color:var(--cyan)}
+.col.k li:before{background:var(--cyan)}
+.col.v{background:#fff;border:2px solid var(--line)}
+.col.v li:before{background:var(--blue)}
+.col .tot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);font-family:"Exo 2";font-weight:800;font-size:15px}
+.col.v .tot{border-color:var(--line)}
+
+/* linha do tempo */
+.tempo{margin-top:26px;position:relative;padding-left:28px}
+.tempo:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:3px;background:linear-gradient(var(--cyan),var(--blue))}
+.marco{position:relative;margin-bottom:24px}
+.marco:before{content:"";position:absolute;left:-26px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--navy);border:3px solid var(--cyan)}
+.marco b{font-family:"Exo 2";font-weight:800;color:var(--cyan);font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+.marco strong{display:block;font-family:"Exo 2";font-size:21px;line-height:1.2;margin:2px 0 4px;color:#fff}
+.marco span{font-size:17px;color:#B9C6D8;display:block}
+
+/* relatório */
+.rel{background:#fff;border-radius:16px;border:2px solid var(--line);margin-top:24px;overflow:hidden;box-shadow:0 14px 34px rgba(14,30,53,.12)}
+.rel .rh{background:var(--navy);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.rel .rh b{font-family:"Exo 2";font-size:18px}
+.rel .rh small{font-size:13px;color:var(--cyan);font-weight:600}
+.rel .lin{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:17px}
+.rel .lin:last-child{border:0;background:#EEF7FB}
+.rel .lin i{font-style:normal;font-family:"Exo 2";font-weight:800;color:#C4CCD8;letter-spacing:.2em}
+.rel .lin:last-child span{font-weight:700}
+
+/* investimento */
+.recibo{background:#fff;color:var(--ink);border-radius:6px;padding:24px 20px 20px;margin-top:24px;position:relative;font-size:17px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.recibo:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 8px 0,transparent 8px,#fff 8.5px) 0 0/16px 10px repeat-x}
+.recibo .rl{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1.5px dashed var(--line)}
+.recibo .rl div small{display:block;font-size:15px;color:var(--muted);line-height:1.35;margin-top:2px}
+.recibo .rl b{font-family:"Exo 2";font-size:20px;white-space:nowrap}
+.recibo .rl.tot{border:0;padding-top:16px}
+.recibo .rl.tot b{font-size:26px;color:var(--blue)}
+.recibo .para-quem{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:5px;margin-top:6px}
+.pk{background:var(--navy);color:#fff}
+.pm{background:#E6F0FB;color:var(--blue)}
+
+.recibo .rh2{font-family:"Exo 2";font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.recibo .rl b i{font-style:normal;font-size:14px;color:var(--muted);font-weight:600;margin-left:2px}
+.recibo .rl.s{padding:8px 0;font-size:16px}.recibo .rl.s b{font-size:17px}.recibo .rl.tot.s b{font-size:20px}
+.ent{border-radius:16px;overflow:hidden;border:2px solid var(--line);margin-top:22px}
+.ent .eh{background:var(--navy);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ent .eh b{font-family:"Exo 2";font-size:19px}
+.ent .eh small{font-size:13px;color:var(--cyan);font-weight:600}
+.ent.mes .eh{background:var(--blue)}
+.ent.mes .eh small{color:#fff}
+.ent ul{list-style:none;padding:6px 18px 8px}
+.ent li{padding:13px 0 13px 34px;border-bottom:1px solid var(--line);font-size:16px;color:var(--muted);line-height:1.4;position:relative}
+.ent li:last-child{border:0}
+.ent li:before{content:"✓";position:absolute;left:0;top:12px;width:24px;height:24px;border-radius:50%;background:#E6F0FB;color:var(--blue);font-weight:800;font-size:14px;display:grid;place-items:center}
+.ent li b{display:block;color:var(--ink);font-family:"Exo 2";font-size:18px;margin-bottom:2px}
+
+/* quando se paga */
+.conta{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.cbox{background:#fff;border-radius:14px;border:2px solid var(--line);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cbox span{font-size:16px;color:var(--muted);line-height:1.35}
+.cbox span small{display:block;font-size:13px}
+.cbox b{font-family:"Exo 2";font-weight:800;font-size:24px;white-space:nowrap}
+.op{text-align:center;font-family:"Exo 2";font-weight:900;font-size:28px;color:var(--blue);line-height:1}
+.ajuste{display:flex;align-items:center;gap:8px}
+.ajuste button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-size:24px;font-weight:700;color:var(--ink);cursor:pointer}
+.resultado{background:var(--navy);color:#fff;border-radius:18px;padding:24px 20px;text-align:center;margin-top:6px}
+.resultado .big{font-family:"Exo 2";font-weight:900;font-size:84px;line-height:1;color:var(--cyan)}
+.resultado .big small{font-size:28px;color:#fff;margin-left:6px}
+.resultado p{color:#D7DEE9;margin:10px 0 0;font-size:18px}
+.quartos{display:grid;grid-template-columns:repeat(30,1fr);gap:2px;margin:20px 0 6px}
+.quartos i{aspect-ratio:1;background:#1E3354;border-radius:1px}
+.quartos i.on{background:var(--cyan)}
+.leg{font-size:14px;color:#AFC0D6}
+.fonte{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.4}
+
+/* perguntas */
+.faq{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+details{background:#fff;border:2px solid var(--line);border-radius:14px;padding:0 18px}
+summary{list-style:none;cursor:pointer;font-family:"Exo 2";font-weight:700;font-size:19px;line-height:1.25;padding:17px 30px 17px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:0;top:12px;font-size:28px;color:var(--blue);font-weight:600}
+details[open] summary:after{content:"–"}
+details p{font-size:17px;color:#2E3B50;padding-bottom:4px}
+
+/* final */
+.final{text-align:left;padding-bottom:80px}
+.btn{display:flex;justify-content:center;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-family:"Exo 2";font-weight:800;font-size:20px;padding:18px 20px;border-radius:14px;margin-top:22px;box-shadow:0 12px 26px rgba(31,168,85,.35)}
+.btn svg{width:24px;height:24px;fill:#fff}
+.assin{margin-top:36px;display:flex;align-items:center;gap:12px;font-size:15px;color:#AFC0D6}
+.assin b{display:block;color:#fff;font-family:"Exo 2";font-size:17px}
+.logo{font-family:"Exo 2";font-weight:900;font-size:20px;letter-spacing:.04em;color:#fff}
+.logo span{color:var(--cyan)}
+
+/* aparecer ao rolar */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.scroll i:after{animation:none}}
+@media print{.rv{opacity:1;transform:none}.scroll,.btn,.vlog .play{display:none}body{background:#fff}section{break-inside:avoid}}
+@container (max-width:470px){.duas{grid-template-columns:1fr}.col.k ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}}
+@container (max-width:380px){h2{font-size:30px}.capa h1{font-size:38px}.col.k ul{grid-template-columns:1fr}.resultado .big{font-size:70px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- CAPA -->
+<section class="capa">
+  <img src="assets/f7.jpg" alt="Placa da Pousada Adler">
+  <div class="cin">
+    <div class="para">Para Robert e família · Pousada Adler</div>
+    <h1>Como o vídeo da Adler vira <span class="serif">mensagem no WhatsApp</span></h1>
+    <p>Passo a passo do que a Komplexa vai fazer nos próximos 3 meses, tudo o que está incluso e quanto custa. Leitura de 5 minutos.</p>
+    <div class="scroll"><i></i> Role a tela para baixo</div>
+  </div>
+</section>
+
+<!-- 1. O QUE JÁ EXISTE -->
+<section class="dark">
+  <div class="kicker rv"><b>1</b> O que vocês já têm</div>
+  <h2 class="rv">O mais difícil <span class="serif">já está pronto</span></h2>
+  <p class="lead rv">Uma creator passou o fim de semana na Adler com a família e gravou tudo: a placa, o quarto, o café, a piscina, a cidade.</p>
+  <div class="vlog rv">
+    <video id="vlog" src="assets/vlog.mp4" poster="assets/f51.jpg" playsinline preload="none"></video>
+    <button class="play" id="play" aria-label="Assistir ao vídeo"><span></span><em>Assistir ao vídeo (1 min 44 s)</em></button>
+  </div>
+  <p class="rv">Ninguém compra um vídeo assim pronto. É gente de verdade vivendo a pousada, e é isso que faz outra família querer ir.</p>
+  <div class="parado rv">Hoje esse vídeo só aparece para quem segue a creator. O trabalho agora é levar ele até quem ainda não conhece a Adler.</div>
+</section>
+
+<!-- 2. O CAMINHO -->
+<section class="light">
+  <div class="kicker rv"><b>2</b> O caminho inteiro</div>
+  <h2 class="rv">Do vídeo até a reserva, <span class="serif">em 5 passos</span></h2>
+  <div class="trilha">
+    <div class="passo rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><div><strong>O vídeo vira anúncio</strong><span>A gente corta os melhores trechos.</span></div></div>
+    <div class="passo rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></div><div><strong>A pessoa certa vê</strong><span>No Instagram e no Facebook dela.</span></div></div>
+    <div class="passo rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 014 0v6"/><path d="M13 9a2 2 0 014 0v4a7 7 0 01-7 7 5 5 0 01-4.5-2.8L4 14a1.6 1.6 0 012.6-1.8L9 14"/></svg></div><div><strong>Ela toca em “Enviar mensagem”</strong><span>Um toque, sem preencher nada.</span></div></div>
+    <div class="passo rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1112 20a8 8 0 01-4-1z"/></svg></div><div><strong>Chega no WhatsApp da Adler</strong><span>Vocês respondem, como já fazem hoje.</span></div></div>
+    <div class="passo fim rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div><strong>Reserva direta</strong><span>Sem comissão de Booking.</span></div></div>
+  </div>
+</section>
+
+<!-- 3. OS ANÚNCIOS -->
+<section class="deep">
+  <div class="kicker rv"><b>3</b> Os anúncios</div>
+  <h2 class="rv">Um vídeo, <span class="serif">vários anúncios</span></h2>
+  <p class="rv">Cada anúncio fala com um motivo diferente para viajar. É assim que eles aparecem no celular de quem vê:</p>
+  <div class="ads">
+    <div class="ad rv">
+      <div class="phone"><div class="top"><div class="av"></div><div class="nm">Pousada Adler<small>Patrocinado</small></div></div><video src="assets/ad1.mp4" muted loop playsinline autoplay preload="metadata" poster="assets/f1.jpg"></video><div class="cta">Treze Tílias <i>Enviar mensagem</i></div><div class="cap"><b>Pousada Adler</b> Um pedacinho da Áustria aqui em Santa Catarina.</div></div>
+      <div class="txt"><b>Anúncio 1</b><strong>A cidade</strong><span>Para quem nunca foi a Treze Tílias e procura um destino diferente.</span></div>
+    </div>
+    <div class="ad rv">
+      <div class="phone"><div class="top"><div class="av"></div><div class="nm">Pousada Adler<small>Patrocinado</small></div></div><video src="assets/ad2.mp4" muted loop playsinline autoplay preload="metadata" poster="assets/f25.jpg"></video><div class="cta">Treze Tílias <i>Enviar mensagem</i></div><div class="cap"><b>Pousada Adler</b> Café colonial, piscina e quarto aconchegante. Fale com a gente.</div></div>
+      <div class="txt"><b>Anúncio 2</b><strong>A pousada</strong><span>Para quem já pensa em ir e está escolhendo onde ficar.</span></div>
+    </div>
+    <div class="ad rv">
+      <div class="phone"><div class="top"><div class="av"></div><div class="nm">Pousada Adler<small>Patrocinado</small></div></div><video src="assets/ad3.mp4" muted loop playsinline autoplay preload="metadata" poster="assets/f27.jpg"></video><div class="cta">Treze Tílias <i>Enviar mensagem</i></div><div class="cap"><b>Pousada Adler</b> Natal em Treze Tílias. Ainda dá para garantir o seu quarto.</div></div>
+      <div class="txt"><b>Anúncio 3</b><strong>A data</strong><span>Para feriados e festas da cidade, quando dá para lotar.</span></div>
+    </div>
+  </div>
+  <p class="rv" style="margin-top:28px">Os textos aqui são exemplos. A gente escreve, mostra para vocês e só coloca no ar o que vocês aprovarem.</p>
+</section>
+
+<!-- 4. QUEM VÊ -->
+<section class="light">
+  <div class="kicker rv"><b>4</b> Quem vê</div>
+  <h2 class="rv">Não aparece <span class="serif">para todo mundo</span></h2>
+  <p class="lead rv">O anúncio aparece para quem tem jeito de virar hóspede: casais e famílias que gostam de viajar e moram perto o bastante para ir de carro.</p>
+  <div class="mapa rv">
+    <svg viewBox="0 0 400 360" aria-label="Mapa com Treze Tílias no centro e as cidades próximas">
+      <circle cx="200" cy="180" r="160" fill="#E6F0FB" stroke="#B8D3F0" stroke-dasharray="4 5"/>
+      <circle cx="200" cy="180" r="104" fill="#D3E5F8" stroke="#9CC2EA" stroke-dasharray="4 5"/>
+      <circle cx="200" cy="180" r="50" fill="#BBD7F4" stroke="#7FB0E2" stroke-dasharray="4 5"/>
+      <text x="200" y="27" text-anchor="middle" font-family="Exo 2" font-weight="700" font-size="12" fill="#5B6678">até ~6 h de carro</text>
+      <text x="200" y="83" text-anchor="middle" font-family="Exo 2" font-weight="700" font-size="12" fill="#5B6678">~3 h</text>
+      <g font-family="Work Sans" font-weight="600" font-size="13" fill="#0E1E35">
+        <circle cx="236" cy="196" r="5" fill="#1670C3"/><text x="244" y="200">Joaçaba</text>
+        <circle cx="96" cy="168" r="5" fill="#1670C3"/><text x="64" y="158">Chapecó</text>
+        <circle cx="140" cy="262" r="5" fill="#1670C3"/><text x="92" y="282">Passo Fundo</text>
+        <circle cx="244" cy="300" r="5" fill="#1670C3"/><text x="252" y="304">Caxias do Sul</text>
+        <circle cx="270" cy="336" r="5" fill="#1670C3"/><text x="278" y="340">Porto Alegre</text>
+        <circle cx="300" cy="60" r="5" fill="#1670C3"/><text x="226" y="52">Curitiba</text>
+        <circle cx="324" cy="128" r="5" fill="#1670C3"/><text x="300" y="116">Blumenau</text>
+        <circle cx="350" cy="190" r="5" fill="#1670C3"/><text x="296" y="214">Florianópolis</text>
+      </g>
+      <circle cx="200" cy="180" r="13" fill="#0E1E35"/><circle cx="200" cy="180" r="5" fill="#24D5FF"/>
+      <rect x="140" y="140" width="120" height="24" rx="12" fill="#0E1E35"/>
+      <text x="200" y="157" text-anchor="middle" font-family="Exo 2" font-weight="800" font-size="13" fill="#fff">Pousada Adler</text>
+    </svg>
+  </div>
+  <p class="rv">A lista de cidades é o ponto de partida. No primeiro mês a gente vê de onde vêm as mensagens e põe mais dinheiro onde funciona.</p>
+  <div class="nota rv"><span>💳</span><span><b>A verba do anúncio vai direto para o Meta</b> (a empresa do Instagram e do Facebook), no cartão da pousada. A Komplexa não toca nesse dinheiro.</span></div>
+</section>
+
+<!-- 5. O WHATSAPP -->
+<section class="light" style="background:#fff">
+  <div class="kicker rv"><b>5</b> O que chega para vocês</div>
+  <h2 class="rv">Uma conversa <span class="serif">como esta</span></h2>
+  <div class="wa rv">
+    <div class="hd"><div class="av">M</div><div><b>Mariana</b><small>veio do anúncio</small></div></div>
+    <div class="body">
+      <div class="tag">Mensagem de um anúncio</div>
+      <div class="msg in">Oi! Vi o vídeo da pousada no Instagram. Vocês têm quarto para 2 adultos de 16 a 18 de janeiro?<small>19:42</small></div>
+      <div class="msg out">Olá, Mariana! Temos sim. A diária é com café colonial. Quer que eu reserve?<small>19:50</small></div>
+      <div class="msg in">Quero! Como faço o pagamento?<small>19:51</small></div>
+      <div class="reserva">Reserva direta, sem comissão</div>
+    </div>
+  </div>
+  <div class="nota rv"><span>👉</span><span>A conversa é <b>exemplo</b>. A mensagem já chega dizendo que veio do anúncio. Assim dá para contar no fim do mês quantas reservas cada anúncio trouxe.</span></div>
+  <p class="rv" style="margin-top:18px">A única coisa que pedimos a vocês: <b>responder rápido</b>. Quem pergunta e espera muito vai procurar outra pousada.</p>
+</section>
+
+<!-- 6. O INSTAGRAM -->
+<section class="dark">
+  <div class="kicker rv"><b>6</b> O Instagram da Adler</div>
+  <h2 class="rv">Antes de mandar mensagem, <span class="serif">a pessoa olha o perfil</span></h2>
+  <p class="rv">Por isso a gente arruma o Instagram da pousada para ele responder sozinho as dúvidas: onde fica, como é o quarto e como reservar.</p>
+  <div class="perfil rv">
+    <div class="p1"><div class="foto"></div><div class="nums"><div><b>13</b>quartos</div><div><b>☕</b>café colonial</div><div><b>🏊</b>piscina</div></div></div>
+    <div class="bio"><u class="mk">1</u><b>Pousada Adler</b><br>Pousada em Treze Tílias, o Tirol brasileiro<br>Café colonial · piscina · centro da cidade<br>Reservas direto pelo WhatsApp 👇</div>
+    <div class="btns"><span class="w">WhatsApp</span><span>Como chegar</span><u class="mk">2</u></div>
+    <div class="dest"><u class="mk" style="z-index:2">3</u>
+      <div><i style="background-image:url(assets/f21.jpg)"></i>Quartos</div>
+      <div><i style="background-image:url(assets/f25.jpg)"></i>Café</div>
+      <div><i style="background-image:url(assets/f49.jpg)"></i>Piscina</div>
+      <div><i style="background-image:url(assets/f3.jpg)"></i>A cidade</div>
+      <div><i style="background-image:url(assets/f55.jpg)"></i>Natal</div>
+    </div>
+    <div class="grid">
+      <i style="background-image:url(assets/f51.jpg)"></i><i style="background-image:url(assets/f25.jpg)"></i><i style="background-image:url(assets/f1.jpg)"></i>
+      <i style="background-image:url(assets/f21.jpg)"></i><i style="background-image:url(assets/f27.jpg)"></i><i style="background-image:url(assets/f17.jpg)"></i>
+    </div>
+  </div>
+  <ul class="legenda rv">
+    <li><u class="mk">1</u><span><b>Bio que explica</b> em três linhas o que é a pousada e onde fica.</span></li>
+    <li><u class="mk">2</u><span><b>Botão de WhatsApp</b> para a pessoa chamar sem procurar o número.</span></li>
+    <li><u class="mk">3</u><span><b>Destaques</b> com quartos, café, piscina e a cidade, para tirar as dúvidas antes da conversa.</span></li>
+  </ul>
+</section>
+
+<!-- 7. QUEM FAZ O QUÊ -->
+<section class="light">
+  <div class="kicker rv"><b>7</b> Quem faz o quê</div>
+  <h2 class="rv">O trabalho é nosso. <span class="serif">A conversa é de vocês.</span></h2>
+  <div class="duas rv">
+    <div class="col k">
+      <h3>Komplexa</h3>
+      <ul>
+        <li>Agenda 1 creator por mês na pousada</li>
+        <li>Corta os vídeos e edita os anúncios</li>
+        <li>Escreve os textos e mostra para aprovar</li>
+        <li>Escolhe quem vai ver</li>
+        <li>Coloca no ar e acompanha toda semana</li>
+        <li>Troca o anúncio que não traz mensagem</li>
+        <li>Arruma o Instagram da pousada</li>
+        <li>Manda o relatório todo mês</li>
+      </ul>
+      <div class="tot">8 tarefas</div>
+    </div>
+    <div class="col v">
+      <h3>Vocês</h3>
+      <ul>
+        <li>Responder o WhatsApp</li>
+        <li>Receber a creator do mês (1 ou 2 diárias, na data que vocês escolhem)</li>
+        <li>Cadastrar o cartão no Meta</li>
+        <li>Contar quais reservas vieram do anúncio</li>
+      </ul>
+      <div class="tot">4 tarefas</div>
+    </div>
+  </div>
+  <p class="rv" style="margin-top:20px">Ninguém da família precisa aparecer em vídeo, postar nada ou aprender a mexer no Instagram.</p>
+</section>
+
+<!-- 8. LINHA DO TEMPO -->
+<section class="dark">
+  <div class="kicker rv"><b>8</b> Os 3 meses</div>
+  <h2 class="rv">O que acontece <span class="serif">e quando</span></h2>
+  <div class="tempo">
+    <div class="marco rv"><b>Semana 1</b><strong>Acessos e Instagram</strong><span>Uma conversa de 20 minutos para pegar os acessos. Começamos a arrumar o perfil e vocês escolhem a data da creator do mês.</span></div>
+    <div class="marco rv"><b>Semana 2</b><strong>Anúncios no ar</strong><span>Vocês aprovam os 3 primeiros anúncios, feitos com o vídeo que já existe, e eles começam a rodar.</span></div>
+    <div class="marco rv"><b>Mês 1</b><strong>Descobrir o que funciona</strong><span>A creator do mês se hospeda e grava. Toda semana a gente olha os números, tira o que não funciona e reforça o que traz mensagem.</span></div>
+    <div class="marco rv"><b>Mês 2</b><strong>Mais do que funcionou</strong><span>Nova creator, anúncios novos com o material dela, mais verba nas cidades que responderam e anúncios para as datas da cidade.</span></div>
+    <div class="marco rv"><b>Mês 3</b><strong>Fechamento</strong><span>Terceira creator e relatório dos 3 meses. Com os números na mão, vocês decidem os próximos passos.</span></div>
+  </div>
+</section>
+
+<!-- 9. RELATÓRIO -->
+<section class="light">
+  <div class="kicker rv"><b>9</b> Todo mês</div>
+  <h2 class="rv">Um relatório <span class="serif">em uma página</span></h2>
+  <p class="rv">Nada de gráfico complicado. Todo mês vocês recebem no WhatsApp quatro respostas:</p>
+  <div class="rel rv">
+    <div class="rh"><b>Relatório do mês · Adler</b><small>modelo</small></div>
+    <div class="lin"><span>Quantas pessoas viram os anúncios</span><i>···</i></div>
+    <div class="lin"><span>Quantas mandaram mensagem</span><i>···</i></div>
+    <div class="lin"><span>Quantas reservaram direto</span><i>···</i></div>
+    <div class="lin"><span>Quanto deixou de ir para o Booking</span><i>···</i></div>
+  </div>
+</section>
+
+<!-- 10. ENTREGÁVEIS -->
+<section class="light" style="background:#fff">
+  <div class="kicker rv"><b>10</b> Tudo o que está incluso</div>
+  <h2 class="rv">O que vocês <span class="serif">recebem</span></h2>
+  <div class="ent rv">
+    <div class="eh"><b>Uma vez, no começo</b><small>semanas 1 e 2</small></div>
+    <ul>
+      <li><b>Instagram da Adler arrumado</b>Bio que explica a pousada, botão de WhatsApp, destaques (quartos, café, piscina, cidade, como chegar) e 3 posts fixados.</li>
+      <li><b>Conta de anúncios no nome da pousada</b>Criada ou organizada por nós, com o cartão de vocês. A conta é de vocês.</li>
+      <li><b>Mensagem pronta no WhatsApp</b>Quem vem do anúncio manda a mensagem com um toque, já dizendo de onde veio.</li>
+      <li><b>3 primeiros anúncios</b>Feitos com o vídeo da creator que já existe.</li>
+    </ul>
+  </div>
+  <div class="ent rv mes">
+    <div class="eh"><b>Todo mês, nos 3 meses</b><small>mês 1, 2 e 3</small></div>
+    <ul>
+      <li><b>1 creator hospedada na Adler</b>Na data que vocês escolhem. Entrega 1 Reels em parceria com a pousada, 1 post, 3 vídeos e fotos nos stories e 1 vídeo de depoimento, tudo liberado para anúncio. Se ela não entregar, vem outra, sem custo.</li>
+      <li><b>3 anúncios novos</b>Editados com o material da creator do mês, nos formatos de feed, stories e reels.</li>
+      <li><b>Anúncios no ar e cuidados toda semana</b>Campanha para o WhatsApp, escolha de quem vê, ajuste semanal e troca do que não traz mensagem.</li>
+      <li><b>Anúncios para as datas da cidade</b>Natal, festas e feriados de Treze Tílias, quando dá para lotar.</li>
+      <li><b>Relatório de 1 página no WhatsApp</b>E uma conversa de 30 minutos para explicar os números.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11. INVESTIMENTO -->
+<section class="deep">
+  <div class="kicker rv"><b>11</b> Investimento</div>
+  <h2 class="rv">Quanto custa <span class="serif">e para onde vai</span></h2>
+  <div class="recibo rv">
+    <div class="rh2">Por mês</div>
+    <div class="rl"><div>Serviço Komplexa<small>creator do mês, anúncios, Instagram e relatório</small><span class="para-quem pk">para a Komplexa</span></div><b><span data-v="servicoMes"></span><i>/mês</i></b></div>
+    <div class="rl"><div>Verba de anúncio<small>o que o Meta cobra para mostrar os anúncios</small><span class="para-quem pm">direto para o Meta</span></div><b><span data-v="verbaMes"></span><i>/mês</i></b></div>
+    <div class="rl tot"><div><b style="font-size:18px">Total por mês</b><small>serviço + anúncio</small></div><b><span data-v="mes"></span><i>/mês</i></b></div>
+    <div class="rh2" style="margin-top:14px">Nos 3 meses</div>
+    <div class="rl s"><div>Serviço · 3 × <span data-v="servicoMes"></span></div><b data-v="servico"></b></div>
+    <div class="rl s"><div>Anúncio · 3 × <span data-v="verbaMes"></span></div><b data-v="verbaTotal"></b></div>
+    <div class="rl tot s"><div><b style="font-size:17px">Total dos 3 meses</b></div><b data-v="total"></b></div>
+  </div>
+</section>
+
+<!-- 12. QUANDO SE PAGA -->
+<section class="light">
+  <div class="kicker rv"><b>12</b> Quando se paga</div>
+  <h2 class="rv">A conta <span class="serif">em diárias</span></h2>
+  <div class="conta rv">
+    <div class="cbox"><span>Investimento por mês<small>serviço + anúncio</small></span><b data-v="mes"></b></div>
+    <div class="op">÷</div>
+    <div class="cbox"><span>Diária da Adler<small>ajuste se quiser</small></span><div class="ajuste"><button id="menos" aria-label="Diminuir diária">−</button><b data-v="diaria"></b><button id="mais" aria-label="Aumentar diária">+</button></div></div>
+    <div class="op">=</div>
+    <div class="resultado">
+      <div class="big"><span data-v="diarias"></span><small>diárias</small></div>
+      <p>por mês pagam todo o investimento. Dá <b data-v="casais" style="color:#fff"></b> de 2 noites.</p>
+      <div class="quartos" id="quartos" aria-hidden="true"></div>
+      <div class="leg">Cada quadradinho é um quarto numa noite: 13 quartos × 30 noites = 390 diárias no mês. Em azul claro, as que pagam o investimento.</div>
+    </div>
+  </div>
+  <p class="fonte rv">A diária de R$ 430 vem do preço da Adler no Booking para 2 adultos em janeiro de 2027 (R$ 856 por 2 noites, consulta de 04/12/2026).</p>
+  <div class="nota rv" style="margin-top:14px"><span>➕</span><span>E cada reserva que vem direto deixa de pagar comissão. No Booking, ela chega a <b>18%</b> por reserva nos programas Preferencial e Genius (fonte: Booking.com, noticiado por HQBeds). O percentual de vocês está no contrato da pousada.</span></div>
+</section>
+
+<!-- 13. PERGUNTAS -->
+<section class="light" style="background:#fff">
+  <div class="kicker rv"><b>13</b> Perguntas</div>
+  <h2 class="rv">O que vocês <span class="serif">podem estar pensando</span></h2>
+  <div class="faq rv">
+    <details open><summary>Vamos ter que sair do Booking?</summary><p>Não. O Booking continua como está. Os anúncios trazem reservas por fora, que somam às do Booking, e nessas não tem comissão.</p></details>
+    <details open><summary>Alguém da família precisa aparecer ou postar?</summary><p>Não. Usamos os vídeos das creators, que já vêm liberados para anúncio. A edição, os textos e a publicação ficam com a Komplexa.</p></details>
+    <details open><summary>Como funciona a creator do mês?</summary><p>Vocês escolhem uma data com quarto vago, de preferência no meio da semana. A creator vem com um acompanhante, fica 1 ou 2 diárias com café e grava a pousada e a cidade. Não tem cachê: a hospedagem é a troca. A gente cuida da escolha, do combinado e da conferência do que ela entrega.</p></details>
+    <details open><summary>Precisamos entender de Instagram?</summary><p>Não. Do lado de vocês, o trabalho é responder o WhatsApp, como já fazem hoje.</p></details>
+    <details open><summary>E se as mensagens não vierem?</summary><p>Toda semana a gente olha os números. Anúncio que não traz mensagem sai, e entra outro trecho do vídeo, outro texto ou outra cidade. Nosso compromisso é a entrega, o acompanhamento semanal e o relatório honesto. Ninguém sério garante número de reservas, e a gente também não garante.</p></details>
+    <details open><summary>O dinheiro do anúncio passa pela Komplexa?</summary><p>Não. Ele sai do cartão da pousada direto para o Meta, a empresa do Instagram e do Facebook. Vocês veem cada cobrança na fatura.</p></details>
+    <details open><summary>E depois dos 3 meses?</summary><p>Vocês decidem com o relatório na mão: quantas mensagens chegaram, quantas viraram reserva e quanto ficou com a pousada.</p></details>
+  </div>
+</section>
+
+<!-- 13. PRÓXIMO PASSO -->
+<section class="dark final">
+  <div class="kicker rv">Próximo passo</div>
+  <h2 class="rv">Uma conversa de 20 minutos <span class="serif">e a gente começa</span></h2>
+  <p class="rv">Se fizer sentido para vocês, marcamos a conversa para pegar os acessos. Na segunda semana os anúncios já estão no ar.</p>
+  <a class="btn rv" href="https://wa.me/5512987084407?text=Oi!%20Vimos%20a%20p%C3%A1gina%20da%20Pousada%20Adler%20e%20queremos%20conversar." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 01-4.6-4.1 5.2 5.2 0 01-1.1-2.8 3 3 0 011-2.2 1 1 0 01.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6a8.6 8.6 0 001.6 2 7.9 7.9 0 002.3 1.4c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3a2.5 2.5 0 01-.2 1.4z"/></svg>Conversar no WhatsApp</a>
+  <div class="assin rv"><div class="logo">KOMPLEXA<span>.</span></div><div><b>Komplexa Hotéis</b>Reservas diretas para hotéis e pousadas</div></div>
+</section>
+
+</div>
+<script>
+// Valores da proposta. Ajustar aqui se mudar.
+const CFG = { servicoMes: 1560, meses: 3, verbaMes: 1000, diaria: 430, quartos: 13, noites: 30 };
+
+const brl = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
+function render(){
+  const verbaTotal = CFG.verbaMes * CFG.meses;
+  const servico = CFG.servicoMes * CFG.meses;
+  const total = servico + verbaTotal;
+  const mes = total / CFG.meses;
+  const diarias = Math.ceil(mes / CFG.diaria);
+  const casais = Math.ceil(diarias / 2);
+  const vals = { servico: brl(servico), servicoMes: brl(CFG.servicoMes), verbaMes: brl(CFG.verbaMes), verbaTotal: brl(verbaTotal), total: brl(total),
+    mes: brl(mes), diaria: brl(CFG.diaria), diarias: diarias, casais: casais + (casais === 1 ? " casal" : " casais") };
+  document.querySelectorAll("[data-v]").forEach(el => { el.textContent = vals[el.dataset.v]; });
+  const q = document.getElementById("quartos");
+  const n = CFG.quartos * CFG.noites;
+  if (q.children.length !== n) q.innerHTML = "<i></i>".repeat(n);
+  [...q.children].forEach((c, i) => c.classList.toggle("on", i < diarias));
+}
+document.getElementById("menos").onclick = () => { CFG.diaria = Math.max(150, CFG.diaria - 20); render(); };
+document.getElementById("mais").onclick = () => { CFG.diaria = Math.min(2000, CFG.diaria + 20); render(); };
+render();
+
+// vídeo da creator
+const v = document.getElementById("vlog"), pb = document.getElementById("play");
+pb.onclick = () => { v.controls = true; v.play(); pb.remove(); };
+
+// aparecer ao rolar
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+if (location.search.includes("qa")) { document.querySelectorAll(".rv").forEach(el => el.classList.add("on")); document.querySelector(".capa").style.minHeight = "820px"; const w = new URLSearchParams(location.search).get("w"); if (w) { const pg = document.querySelector(".page"); pg.style.maxWidth = w + "px"; pg.style.margin = "0"; } }
+</script>
+<script src="/d/rastreio.js" defer></script>
+</body>
+</html>
