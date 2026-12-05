@@ -1053,6 +1053,156 @@ html.mob .pdet.pcomp.on{grid-template-columns:1fr;gap:20px;height:auto}
 html.mob .cxd .display{font-size:60px}
 html.mob .cxp b{font-size:30px}
 @media print{.pc.rec{box-shadow:none}}
+
+/* ===== condição de hoje (oferta da call) ===== */
+.prods{--gift:linear-gradient(90deg,#3BE39A 0%,#24D5FF 100%);--giftv:linear-gradient(150deg,#3BE39A 0%,#2BDCC8 55%,#24D5FF 100%);--gg:rgba(59,227,154,.34)}
+/* 1. o cartão de preço: um preço manda, uma linha para o total */
+.prods .plan .pp s{display:none}
+.prods .plan .pp{margin-top:14px}
+.prods .plan .tcv{display:block;background:none;border:0;border-radius:0;padding:0;margin-top:5px}
+.prods .plan .tcv em{display:none}
+.prods .plan .tcv span{font:500 13px/1.3 var(--font);color:var(--muted)}
+.prods .plan .tcv span b{display:inline;margin-left:5px;font:800 14.5px var(--font);letter-spacing:-.2px;color:#fff}
+.prods .plan[data-tcard] li:first-child{display:none}
+.prods .plan ul{margin-top:14px;padding-top:13px}
+/* respiro: o cartão recomendado é 8px mais alto e tem um anel de 7px; o rodapé fica fora dele */
+.prods .tcvfoot,.prods .incl{margin-top:30px}
+.prods .incl+.tcvfoot{margin-top:12px}
+/* a oferta no cartão: só uma etiqueta fina, para comparar os planos */
+.phj,.hjbar{display:none}
+.prods.hj .phj{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;border-radius:10px;padding:7px 12px;background:rgba(59,227,154,.1);border:1px solid rgba(59,227,154,.42);transition:background .25s,border-color .25s}
+.phj b{font:800 13.5px var(--font);letter-spacing:-.2px;color:#3BE39A;white-space:nowrap}
+.phj u{text-decoration:none;font:600 12.5px var(--font);color:#CFD6E0;white-space:nowrap}
+.phj u strong{font-weight:800;color:#fff}
+.plan.chosen .phj{background:var(--gift);border-color:transparent;box-shadow:0 8px 22px var(--gg)}
+.plan.chosen .phj b,.plan.chosen .phj u,.plan.chosen .phj u strong{color:#06111F}
+.tcvtop .sub.hjverba{color:var(--muted);font-size:13px;white-space:nowrap}
+.tcvtop .sub.hjverba b{color:var(--accent);font-weight:700}
+/* a faixa do presente: uma só, verde sólida, no lugar do rodapé. O valor em reais é a manchete */
+.prods.hj .tcvfoot{display:none}
+.prods.hj .hjbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:26px;width:100%;margin-top:21px;appearance:none;border:0;cursor:pointer;text-align:left;border-radius:20px;padding:10px 12px 10px 24px;background:var(--giftv);color:#06111F;font:inherit;box-shadow:0 18px 48px rgba(59,227,154,.28),0 0 0 6px rgba(59,227,154,.09);transition:transform .25s var(--ease),box-shadow .25s}
+.hjbar:hover,.hjbar:focus-visible{transform:translateY(-2px);box-shadow:0 24px 60px rgba(59,227,154,.4),0 0 0 6px rgba(59,227,154,.14);outline:none}
+.hjbar .hv{display:block;min-width:0}
+.hjbar .hv small{display:flex;align-items:center;gap:8px;font:800 10.5px var(--font);letter-spacing:.1em;text-transform:uppercase;color:rgba(6,17,31,.8)}
+.hjbar .hv small i{width:7px;height:7px;border-radius:50%;flex:none;background:#06111F;animation:ofpulse 1.6s ease-in-out infinite}
+.hjbar .hv>b{display:flex;align-items:baseline;gap:10px;margin-top:2px;font:800 42px/1 var(--font);letter-spacing:-2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hjbar .hv>b em{font-style:normal;font:800 20px var(--font);letter-spacing:-.5px}
+.hjbar .hm{display:block;padding-left:26px;border-left:1.5px solid rgba(6,17,31,.2)}
+.hjbar .hm>b{display:block;font:800 23px/1.1 var(--font);letter-spacing:-.7px;white-space:nowrap}
+.hjbar .hm>span{display:block;margin-top:4px;font:600 13px var(--font);color:rgba(6,17,31,.82);white-space:nowrap}
+.hjbar .hc{display:flex;align-items:center;gap:13px;background:#06111F;color:#fff;border-radius:13px;padding:10px 18px 10px 16px}
+.hjbar .hc>b{display:flex;font:400 34px/1 var(--display)}
+.hjbar .hc>span{display:flex;flex-direction:column;font:500 11.5px/1.4 var(--font);color:#9AA6B8;white-space:nowrap}
+.hjbar .hc em{font-style:normal;font-weight:800;color:#3BE39A}
+[data-of="clock"] i{font-style:normal;display:inline-block;width:.45em;text-align:center}
+[data-of="clock"] i.c{width:.24em;color:#3BE39A;transform:translateY(-.05em)}
+/* com a faixa, os cartões cedem alguns pixels para tudo caber no slide */
+.prods.hj .tcvtop{margin-bottom:8px}
+.prods.hj .plan{padding-top:15px;padding-bottom:10px}
+.prods.hj .plan.feat{margin-bottom:0}
+.prods.hj .plan h3{margin-top:10px}
+.prods.hj .plan .pp{margin-top:9px}
+.prods.hj .plan ul{margin-top:11px;padding-top:10px;gap:4px}
+.prods.hj .incl{margin-top:21px}
+.prods.hj .incl+.tcvfoot+.hjbar{margin-top:14px}
+html.mob .prods .tcvfoot,html.mob .prods .incl,html.mob .prods.hj .incl{margin-top:16px}
+html.mob .prods.hj .plan{padding-top:20px;padding-bottom:18px}
+html.mob .prods.hj .plan ul{margin-top:14px;padding-top:13px;gap:6px}
+html.mob .tcvtop .sub.hjverba{white-space:normal}
+html.mob .prods.hj .hjbar{grid-template-columns:minmax(0,1fr);gap:14px;padding:18px 18px 16px;margin-top:18px}
+html.mob .hjbar .hv>b{font-size:38px;flex-wrap:wrap;gap:4px 10px}
+html.mob .hjbar .hm{padding-left:0;border-left:0;padding-top:12px;border-top:1.5px solid rgba(6,17,31,.2)}
+html.mob .hjbar .hm>span,html.mob .hjbar .hc>span{white-space:normal}
+/* 2. a tela "Condição de hoje", dentro do slide de planos */
+.ofv{display:none}
+.prods.of .pdet.on{display:none}
+.prods.of .ofv{display:grid;grid-template-columns:428px minmax(0,1fr);gap:40px;align-items:center;height:100%}
+.ofl{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.oftop{display:flex;align-items:center;justify-content:space-between;width:100%}
+.ofchip{display:inline-flex;align-items:center;gap:9px;font:800 11px var(--font);letter-spacing:.1em;text-transform:uppercase;color:#06111F;background:var(--gift);border-radius:99px;padding:7px 14px 7px 12px;box-shadow:0 8px 26px var(--gg)}
+.ofchip i{width:8px;height:8px;background:#06111F}
+.ofback{appearance:none;border:1px dashed var(--line);background:transparent;color:#CFD6E0;font:700 12px var(--font);border-radius:99px;padding:6px 13px;cursor:pointer;transition:border-color .2s,color .2s}
+.ofback:hover,.ofback:focus-visible{border-color:rgba(36,213,255,.6);color:#fff;outline:none}
+.ofl h2{font-size:42px;line-height:1.05;letter-spacing:-1.3px;margin:14px 0 0}
+.ofl h2 b{background:var(--gift);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.ofl .sub{margin:11px 0 0;font-size:15px;line-height:1.45;color:#CFD6E0}
+.ofl .sub b{color:#fff;font-weight:700;white-space:nowrap}
+.ofpick{margin-top:16px;width:100%;background:rgba(14,27,48,.86);border:1px solid var(--line);border-radius:18px;padding:13px 14px 14px}
+.oph{display:flex;align-items:center;gap:10px}
+.oph .lt5 i{font-size:17px;width:18px;height:21px;border-radius:4px}
+.oph small{font:700 10.5px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ofplans{display:flex;gap:5px;margin-top:10px}
+.ofplans button{appearance:none;flex:auto;border:1px solid var(--line);background:#0A1526;color:#CFD6E0;font:700 12px var(--font);border-radius:10px;padding:8px 9px;cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+.ofplans button:hover{border-color:rgba(36,213,255,.5);color:#fff}
+.ofplans button.on{border-color:var(--accent);color:#fff;background:rgba(36,213,255,.12);box-shadow:inset 0 0 0 1px var(--accent)}
+.ofplans button:only-child{cursor:default;text-align:left;padding-left:12px}
+.ofpick .term{margin-top:8px;width:100%}
+.ofpick .term button{flex:1;justify-content:center;padding:8px 6px;font-size:13px;gap:7px}
+.ofpick .term button em{color:#3BE39A;background:rgba(59,227,154,.1);border-color:rgba(59,227,154,.4)}
+.ofpick .term button.on em{color:#06111F;background:#fff;border-color:#fff}
+.ofclock{margin-top:14px;display:flex;align-items:center;gap:14px}
+.ofclock>b{display:flex;font:400 52px/1 var(--display);color:#fff;letter-spacing:0}
+.ofclock>span{font:500 12.5px/1.4 var(--font);color:var(--muted)}
+.ofclock>span b{color:#fff;font-weight:700}
+.ofr{position:relative;min-width:0;background:linear-gradient(180deg,#132646 0%,#0E1B30 100%);border:1px solid rgba(59,227,154,.42);border-radius:26px;padding:24px 24px 20px;box-shadow:0 0 0 7px rgba(59,227,154,.06),0 30px 70px rgba(0,0,0,.55)}
+.ofr::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:26px 26px 0 0;background:var(--gift)}
+.ofk{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font:700 10.5px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.ofk .ofleg{display:flex;gap:16px;font:600 12px var(--font);letter-spacing:0;text-transform:none;color:#CFD6E0}
+.ofk .ofleg>span{display:flex;align-items:center;gap:7px}
+.ofk .ofleg i{width:11px;height:11px;border-radius:4px;background:#0A1526;border:1px solid #33486B}
+.ofk .ofleg .g{color:#fff;font-weight:700}
+.ofk .ofleg .g i{background:var(--giftv);border:0}
+.ofm{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.ofm.c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mo{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:136px;border-radius:14px;padding:11px 9px 11px;background:#0A1526;border:1px solid var(--line);color:#fff;overflow:hidden}
+.mo small{font:700 9.5px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mo b{font:400 60px/.84 var(--display);letter-spacing:.01em}
+.mo span{font:700 10.5px var(--font);color:#CFD6E0;white-space:nowrap}
+.mo svg{position:absolute;right:8px;top:9px;width:14px;height:14px;display:none}
+.mo.g{background:var(--giftv);border-color:transparent;color:#06111F;box-shadow:0 12px 30px var(--gg)}
+.mo.g small{color:rgba(6,17,31,.72)}
+.mo.g span{color:#06111F;font-weight:800;font-size:11.5px}
+.mo.g svg{display:block}
+.ofm.c4 .mo{min-height:136px;padding:13px 14px 12px}.ofm.c4 .mo b{font-size:72px}.ofm.c4 .mo span{font-size:12.5px}.ofm.c4 .mo.g span{font-size:13.5px}.ofm.c4 .mo small{font-size:10.5px}.ofm.c4 .mo svg{width:18px;height:18px;right:13px;top:13px}
+.ofm.c16 .mo{min-height:82px;padding:8px 9px 8px}.ofm.c16 .mo b{font-size:38px}
+.prods.of .mo{animation:ofmo .45s var(--ease) both;animation-delay:calc(var(--i)*38ms + .12s)}
+.prods.of .mo.g{animation:ofgift .7s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*38ms + .42s)}
+.prods.of .ofl>*{animation:rise .55s var(--ease) both}
+.prods.of .ofl>:nth-child(2){animation-delay:.06s}.prods.of .ofl>:nth-child(3){animation-delay:.12s}.prods.of .ofl>:nth-child(4){animation-delay:.18s}.prods.of .ofl>:nth-child(5){animation-delay:.24s}
+.prods.of .ofr{animation:rise .6s var(--ease) both;animation-delay:.08s}
+@keyframes ofmo{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ofgift{from{opacity:0;transform:scale(.55) rotate(-5deg)}to{opacity:1;transform:none}}
+@keyframes ofpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.ofsum{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.12fr);gap:9px;align-items:stretch;margin-top:14px}
+.ofsum .cell{display:flex;flex-direction:column;border-radius:16px;background:rgba(10,21,38,.72);border:1px solid var(--line);padding:12px 14px 13px}
+.ofsum small{font:700 10px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ofsum .cell>b{font:800 28px/1.15 var(--font);letter-spacing:-1px;color:#fff;margin-top:3px;white-space:nowrap}
+.ofsum .cell>span{font:500 11.5px/1.3 var(--font);color:var(--muted);margin-top:2px}
+.ofsum .g>b{background:var(--gift);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ofsum .r{background:linear-gradient(160deg,rgba(59,227,154,.2),rgba(36,213,255,.1));border-color:rgba(59,227,154,.55)}
+.ofsum .r small{color:#3BE39A}
+.ofsum .r>span{color:#CFD6E0}
+.ofsum .op{align-self:center;font:400 30px/1 var(--display);font-style:normal;color:#5A7096}
+.offoot{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:14px;padding-top:14px;border-top:1px dashed rgba(59,227,154,.3)}
+.offoot p{margin:0;font:500 11.5px/1.5 var(--font);color:var(--muted)}
+.ofcta{flex:none;display:inline-flex;align-items:center;text-decoration:none;border-radius:13px;padding:13px 20px;background:var(--gift);color:#06111F;font:800 14.5px var(--font);box-shadow:0 12px 32px var(--gg);transition:transform .25s var(--ease),box-shadow .25s;white-space:nowrap}
+.ofcta:hover,.ofcta:focus-visible{transform:translateY(-2px);box-shadow:0 16px 40px var(--gg);outline:none}
+/* celular */
+html.mob .prods.of .ofv{grid-template-columns:minmax(0,1fr);gap:22px;height:auto}
+html.mob .ofl h2{font-size:32px;letter-spacing:-.8px}
+html.mob .ofplans{flex-wrap:wrap}
+html.mob .ofpick .term button{font-size:12px;gap:5px;padding:8px 4px;white-space:nowrap}
+html.mob .ofr{padding:20px 16px 18px;border-radius:22px}
+html.mob .ofk{flex-direction:column;align-items:flex-start;gap:8px}
+html.mob .ofm,html.mob .ofm.c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+html.mob .mo,html.mob .ofm.c4 .mo,html.mob .ofm.c16 .mo{min-height:98px;padding:9px 9px 9px}
+html.mob .mo b,html.mob .ofm.c4 .mo b,html.mob .ofm.c16 .mo b{font-size:44px}
+html.mob .ofsum{grid-template-columns:minmax(0,1fr)}
+html.mob .ofsum .op{justify-self:center;font-size:24px}
+html.mob .ofclock>b{font-size:44px}
+html.mob .offoot{flex-direction:column;align-items:stretch;gap:14px}
+html.mob .ofcta{justify-content:center}
+@media print{.ofback{display:none}.ofr{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -1555,6 +1705,35 @@ html.mob .cxp b{font-size:30px}
     <div class="plans"><div class="plan rv" style="--d:.1s" data-plan="1690" tabindex="0"><span class="recb">Recomendado</span><span class="sel"></span><div class="lt5"><i class="on">M</i><i class="on">O</i><i>T</i><i>O</i><i class="on">R</i></div><h3>1 creator por mês</h3><div class="who">Conteúdo novo todo mês e anúncio que vende, para quem está começando no Meta.</div><div class="pp"><s data-p="de"></s><b data-p="mes">R$ 0</b><span>/mês</span></div><div class="tcv"><span>Total do contrato<b data-p="tcv">R$ 0</b></span><em data-p="eco"></em></div><ul><li>Meta Ads na conta do hotel</li><li>1 sessão por mês: 5 vídeos, 4 fotos e o bruto</li><li>2 vídeos editados por mês</li><li>Remarketing para quem saiu do site</li><li>Painel em reais, cada reserva no PMS</li></ul></div><div class="plan feat rv" style="--d:.18s" data-plan="1990" tabindex="0"><span class="recb">Recomendado</span><span class="sel"></span><div class="lt5"><i class="on">M</i><i class="on">O</i><i>T</i><i>O</i><i class="on">R</i></div><h3>2 creators por mês</h3><div class="who">Dois perfis de hóspede por mês, por exemplo casal e família, e o dobro de vídeos editados.</div><div class="pp"><s data-p="de"></s><b data-p="mes">R$ 0</b><span>/mês</span></div><div class="tcv"><span>Total do contrato<b data-p="tcv">R$ 0</b></span><em data-p="eco"></em></div><ul><li class="all">Tudo do plano de 1 creator</li><li>2 sessões por mês: 10 vídeos, 8 fotos e o bruto</li><li>4 vídeos editados por mês</li><li>Teste de creator contra creator</li><li>Oferta do mês no roteiro</li></ul></div><div class="plan rv" style="--d:.26s" data-plan="2290" tabindex="0"><span class="recb">Recomendado</span><span class="sel"></span><div class="lt5"><i class="on">M</i><i class="on">O</i><i>T</i><i>O</i><i class="on">R</i></div><h3>3 creators por mês</h3><div class="who">Volume para pré-temporada, resort ou pousada com muitos perfis de hóspede.</div><div class="pp"><s data-p="de"></s><b data-p="mes">R$ 0</b><span>/mês</span></div><div class="tcv"><span>Total do contrato<b data-p="tcv">R$ 0</b></span><em data-p="eco"></em></div><ul><li class="all">Tudo do plano de 2 creators</li><li>3 sessões por mês: 15 vídeos, 12 fotos e o bruto</li><li>6 vídeos editados por mês</li><li>Calendário de sessões por temporada</li><li>Acervo pronto para o site e o Instagram</li></ul></div></div>
     <div class="tcvfoot rv" style="--d:.34s"><span class="ads">+ verba de anúncio no Meta, na conta do hotel: <b>a partir de R$ 2.000/mês</b></span><span class="fine">A pousada cede 1 a 2 diárias com café por sessão. Nenhum cachê ao creator.<br>Sem renovação automática · tudo no nome do hotel</span></div></div>
     
+    <div class="ofv">
+      <div class="ofl">
+        <div class="oftop"><span class="ofchip"><i></i>Condição de hoje</span><button type="button" class="ofback" data-of-close>← Planos</button></div>
+        <h2>Fechando hoje, o hotel ganha <b data-of="bonus">+2 meses grátis.</b></h2>
+        <p class="sub">O preço não muda. O presente é tempo de serviço: <b data-of="frase">8 meses pelo preço de 6.</b></p>
+        <div class="ofpick">
+          <div class="oph"><span class="lt5" data-of="lt"></span><small data-of="prod">Método MOTOR</small></div>
+          <div class="ofplans" data-of="plans"></div>
+          <div class="term" role="radiogroup" aria-label="Prazo do contrato">
+            <button type="button" role="radio" data-term="3"><b>3 meses</b><em>+1</em></button>
+            <button type="button" role="radio" data-term="6"><b>6 meses</b><em>+2</em></button>
+            <button type="button" role="radio" data-term="12"><b>12 meses</b><em>+4</em></button>
+          </div>
+        </div>
+        <div class="ofclock"><b data-of="clock" aria-label="Tempo restante"></b><span>para fechar com o presente.<br><b data-of="dia">Vale até 23h59 de hoje.</b></span></div>
+      </div>
+      <div class="ofr">
+        <div class="ofk"><span>O contrato, mês a mês</span><span class="ofleg"><span><i></i><span data-of="lgp">6 meses contratados</span></span><span class="g"><i></i><span data-of="lgg">2 de presente</span></span></span></div>
+        <div class="ofm" data-of="months"></div>
+        <div class="ofsum">
+          <div class="cell"><small>O hotel paga</small><b data-of="tot">R$ 0</b><span data-of="parc"></span></div>
+          <i class="op">+</i>
+          <div class="cell g"><small>Ganha hoje</small><b data-of="gift">R$ 0</b><span data-of="giftl"></span></div>
+          <i class="op">=</i>
+          <div class="cell r"><small>Leva</small><b data-of="leva">8 meses</b><span data-of="efl"></span></div>
+        </div>
+        <div class="offoot"><p data-of="fine"></p><a class="ofcta" data-of-wa href="https://wa.me/5512987084407" target="_blank" rel="noopener">Quero fechar hoje →</a></div>
+      </div>
+    </div>
   </div>
   <div class="sfoot"><span></span><span class="pg"></span></div>
 </section>
@@ -1641,6 +1820,10 @@ html.mob .cxp b{font-size:30px}
   [].slice.call(document.querySelectorAll('[data-pf]')).forEach(function(el){ if(el.getAttribute('data-pf')!==pf) el.parentNode.removeChild(el); });
   var f=document.querySelector('.slide'); if(f) f.classList.add('on'); })();
 </script>
+<script>
+(function(){ var q=location.search, m=/[?&]oferta=([\w-]+)/.exec(q), n=new Date(), iso=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);
+  window.KX_OF=!/[?&]l=/.test(q)||/[?&]preview(=|&|$)/.test(q)||!!(m&&(m[1]==='hoje'||m[1]===iso)); })();
+</script>
 <div class="bar-ctl">
   <div class="grpc"><span class="logo"><i></i>KOMPLEXA</span><span class="dots" id="dots"></span></div>
   <div class="grpc"><button class="cbtn" id="prev" aria-label="Anterior">←</button><span class="count" id="count">1 / 15</span><button class="cbtn" id="next" aria-label="Próximo">→</button></div>
@@ -1682,7 +1865,7 @@ function calcCom(){ var mensal=eff(num(D.plano),D.term), custo=mensal+D.verba, n
   $$('[data-tcard]').forEach(function(c){ var on=num(c.getAttribute('data-tcard'))===D.term; c.classList.toggle('chosen',on); c.classList.toggle('feat',on); });
   var dg=document.getElementById('days'); if(dg){ var wd=[]; for(var i=0;i<30;i++){ if(i%7<5) wd.push(i); } var n=Math.min(wd.length,noites), on={}; for(var j=0;j<n;j++){ on[wd[Math.floor(j*wd.length/n)]]=1; } var s=''; for(var k=0;k<30;k++){ var cls=(k%7>=5?'fds':'')+(on[k]?' on':''); s+='<i'+(cls.trim()?' class="'+cls.trim()+'"':'')+'></i>'; } dg.innerHTML=s; }
   var mx=Math.max(receita,receitaMeta,1); $$('[data-bar]').forEach(function(el){var v=(el.getAttribute('data-bar')==='hoje'?receita:receitaMeta)/mx; el.style.setProperty('--h',Math.round(v*100)+'%'); el.parentNode.style.setProperty('--h',Math.round(v*100)+'%');}); }
-function calc(){ (PF==='com'?calcCom:calcExp)(); syncProd(); }
+function calc(){ (PF==='com'?calcCom:calcExp)(); syncProd(); syncOf(); }
 $$('[data-in]').forEach(function(el){var k=el.getAttribute('data-in'); el.value=D[k]; el.addEventListener('input',function(){D[k]=num(el.value); $$('[data-in="'+k+'"]').forEach(function(o){if(o!==el)o.value=el.value;}); calc();});}); calc();
 $$('[data-term]').forEach(function(bt){ bt.addEventListener('click',function(e){ e.stopPropagation(); D.term=num(bt.getAttribute('data-term')); $$('[data-in="term"]').forEach(function(o){o.value=D.term;}); calc(); bt.blur(); }); });
 $$('[data-plan]').forEach(function(pl){ function pick(){ D.plano=num(pl.getAttribute('data-plan')); $$('[data-in="plano"]').forEach(function(o){o.value=D.plano;}); calc(); } pl.addEventListener('click',function(e){ e.stopPropagation(); pick(); pl.blur(); }); pl.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); pick(); } }); });
@@ -1705,6 +1888,87 @@ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&pslide&&ps
 /* chave de perfil: recarrega no mesmo slide com o outro tronco */
 $$('[data-pfsw]').forEach(function(b){ var v=b.getAttribute('data-pfsw'); b.classList.toggle('on',v===PF); b.setAttribute('aria-checked',v===PF?'true':'false');
   b.addEventListener('click',function(){ if(v===PF) return; var q=location.search.replace(/[?&](perfil|prod)=[^&]*/g,'').replace(/^&/,'?'); q=(q&&q!=='?'?q+'&':'?')+'perfil='+v; location.href=location.pathname+q+location.hash; }); });
+
+/* ===== condição de hoje (oferta da call): 1 mês grátis a cada 3 contratados, até 23h59 ===== */
+var PLN={2090:['Mídia','10001'],2350:['Mídia + Oferta + Site','11101'],3240:['MOTOR completo','11111'],1690:['1 creator por mês','11001'],1990:['2 creators por mês','11001'],2290:['3 creators por mês','11001'],1470:['Operação de Reservas Diretas','11111']};
+var PNAME={motor:'Método MOTOR',comercial:'MOTOR Comercial',creators:'Creators + Meta Ads'};
+var GIFT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>', WHATS='https://wa.me/5512987084407';
+var OFINE={creators:'A pousada cede 1 a 2 diárias com café por sessão.<br>Sem renovação automática · tudo no nome do hotel'}, OFINE0='Mês 1 é o Lançamento em 28 dias, com garantia de 100%.<br>Sem renovação automática · tudo no nome do hotel';
+var OF={vis:window.KX_OF!==false,open:false,key:'',pk:''};
+var ofpp=pslide?$$('.slide').pop():null, ofli=ofpp?$$('.pass li',ofpp):[], ofbtn=ofpp?$$('a.btn',ofpp):[];
+var OF0={li:ofli.map(function(l){return l.innerHTML}),wa:ofbtn.map(function(a){return a.href})};
+var ofsub=pslide?$$('.pdet .tcvtop .sub',pslide):[], OFSUB=ofsub.map(function(e){return e.innerHTML});
+/* com a faixa no lugar do rodapé, a verba de anúncio sobe para o subtítulo */
+var OFVERBA=ofsub.map(function(e){ var pd=e.parentNode; while(pd&&!(pd.classList&&pd.classList.contains('pdet'))) pd=pd.parentNode; var a=pd&&$('.tcvfoot .ads',pd), h=a?a.innerHTML.replace(/^\s*\+\s*/,''):''; h=h.charAt(0).toUpperCase()+h.slice(1);
+  return pd&&pd.getAttribute('data-prod')==='creators'?'Verba no Meta, na conta do hotel: <b>a partir de R$ 2.000/mês</b> · a pousada cede 1 a 2 diárias por sessão':h; });
+function ofMes(n){ return n+(n>1?' meses':' mês'); }
+function ofDia(){ var d=new Date(); return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2); }
+function ofSet(k,v,html){ $$('[data-of="'+k+'"]',pslide).forEach(function(el){ if(html) el.innerHTML=v; else el.textContent=v; }); }
+function ofProd(b){ for(var k in PROD){ if(PROD[k].plans.indexOf(b)>-1) return k; } return PF==='com'?'comercial':'motor'; }
+function ofClock(){ if(!pslide||!OF||!OF.vis) return; var n=new Date(), e=new Date(n.getFullYear(),n.getMonth(),n.getDate(),23,59,59), s=Math.max(0,Math.round((e-n)/1000)), p=function(x){return ('0'+x).slice(-2)};
+  var t=p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60), h='';
+  for(var i=0;i<t.length;i++) h+=t.charAt(i)===':'?'<i class="c">:</i>':'<i>'+t.charAt(i)+'</i>';
+  ofSet('clock',h,true); ofSet('dia','Vale até 23h59 de hoje, '+ofDia()+'.'); }
+/* a faixa do presente: uma por produto, no lugar do rodapé dos planos */
+if(pslide) $$('.pdet',pslide).forEach(function(pd){ if(!$('.tcvfoot',pd)) return; var b=document.createElement('button'); b.type='button'; b.className='hjbar';
+  b.innerHTML='<span class="hv"><small><i></i>Fechando hoje · 1 mês grátis a cada 3 contratados</small><b><span data-hj="val">R$ 0</span><em>de presente</em></b></span>'
+    +'<span class="hm"><b data-hj="mes"></b><span data-hj="frase"></span></span>'
+    +'<span class="hc"><b data-of="clock"></b><span><span data-of="dia"></span><em>Ver o contrato mês a mês →</em></span></span>';
+  pd.appendChild(b); b.addEventListener('click',function(e){ e.stopPropagation(); OF.open=true; OF.key=''; calc(); b.blur(); }); });
+/* o valor do presente conta até o número novo quando o plano ou o prazo mudam */
+function ofVal(v){ var els=$$('[data-hj="val"]',pslide), from=OF.val||0; OF.val=v; if(OF.raf) cancelAnimationFrame(OF.raf);
+  if(QA||!from||from===v||!window.requestAnimationFrame){ els.forEach(function(e){ e.textContent=brl(v); }); return; }
+  var t0=null; (function st(ts){ if(t0===null) t0=ts||0; var q=Math.min(1,((ts||0)-t0)/420), e=1-Math.pow(1-q,3); els.forEach(function(el){ el.textContent=brl(from+(v-from)*e); }); if(q<1) OF.raf=requestAnimationFrame(st); })(); }
+function ofPick(pl){ var tc=pl.getAttribute('data-tcard'); if(tc){ D.plano=1470; D.term=num(tc); $$('[data-in="term"]').forEach(function(o){o.value=D.term;}); } else D.plano=num(pl.getAttribute('data-plan'));
+  $$('[data-in="plano"]').forEach(function(o){o.value=D.plano;}); }
+function syncOf(){ if(!pslide||!OF) return; var v=pslide.getAttribute('data-view'), t=D.term, bn=t/3, mt=t+bn, base=num(D.plano), m=eff(base,t), tot=m*t;
+  if(!PROD[v]||!OF.vis) OF.open=false;
+  pslide.classList.toggle('hj',OF.vis); pslide.classList.toggle('of',OF.open);
+  var k=ofProd(base), P=PROD[k], nome=PNAME[k]+(k==='comercial'?'':' · '+(PLN[base]||[''])[0]);
+  /* fechamento: "Próximos passos" e os botões de WhatsApp repetem plano, prazo e presente (só com a oferta à vista) */
+  var wa=WHATS+'?text='+encodeURIComponent('Olá! Quero fechar hoje: '+nome+', '+ofMes(t)+' + '+bn+' grátis.');
+  ofbtn.forEach(function(a,i){ a.href=OF.vis?wa:OF0.wa[i]; }); $$('[data-of-wa]',pslide).forEach(function(a){ a.href=wa; });
+  if(ofli.length>=2){ if(OF.vis){ ofli[0].innerHTML='<b>Plano e prazo</b>'+nome+', '+ofMes(t)+' + '+bn+' de presente. '+(PF==='com'?'Verba do Google':'Verba de anúncio')+' sempre na conta do hotel.';
+      ofli[1].innerHTML='<b>Assinatura eletrônica e pagamento</b>Pagando até 23h59 de hoje, '+(bn>1?'os '+bn+' meses grátis entram':'o mês grátis entra')+' no contrato. Forma combinada nesta conversa.'; }
+    else { ofli[0].innerHTML=OF0.li[0]; ofli[1].innerHTML=OF0.li[1]; } }
+  ofsub.forEach(function(e,i){ var on=OF.vis&&!!OFVERBA[i]; e.classList.toggle('hjverba',on); e.innerHTML=on?OFVERBA[i]:OFSUB[i]; });
+  if(!OF.vis) return;
+  /* a etiqueta de cada cartão de plano */
+  $$('.plan',pslide).forEach(function(pl){ var tc=pl.getAttribute('data-tcard'), tt=tc?num(tc):t, b=tc?1470:num(pl.getAttribute('data-plan')), mm=eff(b,tt), g=tt/3, x=$('.phj',pl);
+    if(!x){ x=document.createElement('div'); x.className='phj'; x.innerHTML='<b></b><u></u>'; pl.insertBefore(x,$('ul',pl)); }
+    $('b',x).textContent='+'+ofMes(g)+' grátis'; $('u',x).innerHTML='vale <strong>'+brl(mm*g)+'</strong>'; });
+  /* a faixa: o presente do plano selecionado */
+  if(PLN[base]){ $$('[data-hj="mes"]',pslide).forEach(function(e){ e.textContent='+'+ofMes(bn)+' grátis'; });
+    $$('[data-hj="frase"]',pslide).forEach(function(e){ e.textContent=(k==='comercial'?PNAME[k]:PLN[base][0])+' · paga '+t+', leva '+mt+' meses'; });
+    ofVal(m*bn); }
+  ofClock();
+  if(!OF.open||!PLN[base]) return;
+  /* a tela da oferta */
+  ofSet('bonus','+'+ofMes(bn)+' grátis.'); ofSet('frase',mt+' meses pelo preço de '+t+'.');
+  ofSet('prod',PNAME[k]); ofSet('fine',OFINE[k]||OFINE0,true);
+  ofSet('lt','MOTOR'.split('').map(function(c,i){ return '<i class="'+(PLN[base][1].charAt(i)==='1'?'on':'')+'">'+c+'</i>'; }).join(''),true);
+  if(OF.pk!==k){ OF.pk=k; ofSet('plans',P.plans.map(function(x){ return '<button type="button" data-ofplan="'+x+'">'+PLN[x][0].replace(' por mês','')+'</button>'; }).join(''),true);
+    $$('[data-ofplan]',pslide).forEach(function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); D.plano=num(b.getAttribute('data-ofplan')); $$('[data-in="plano"]').forEach(function(o){o.value=D.plano;}); calc(); b.blur(); }); }); }
+  $$('[data-ofplan]',pslide).forEach(function(b){ b.classList.toggle('on',num(b.getAttribute('data-ofplan'))===base); });
+  ofSet('lgp',ofMes(t)+(t>1?' contratados':' contratado')); ofSet('lgg',bn+' de presente');
+  var key=base+'|'+t;
+  if(OF.key!==key){ OF.key=key; var h='';
+    for(var i=1;i<=mt;i++){ var g=i>t; h+='<div class="mo'+(g?' g':'')+'" style="--i:'+(i-1)+'">'+GIFT+'<small>Mês</small><b>'+i+'</b><span>'+(g?'Grátis':brl(m))+'</span></div>'; }
+    $$('[data-of="months"]',pslide).forEach(function(el){ el.className='ofm'+(mt<=4?' c4':mt>8?' c16':''); el.innerHTML=h; }); }
+  ofSet('tot',brl(tot)); ofSet('parc',t+'x de '+brl(m)+' no cartão');
+  ofSet('gift',brl(m*bn)); ofSet('giftl',ofMes(bn)+' de serviço');
+  ofSet('leva',mt+' meses'); ofSet('efl',brl(tot+m*bn)+' em serviço'); }
+$$('[data-of-close]').forEach(function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); OF.open=false; calc(); b.blur(); }); });
+/* Esc fecha a tela e volta aos planos; H esconde ou mostra a oferta no slide de preços */
+document.addEventListener('keydown',function(e){ if(!pslide||!pslide.classList.contains('on')) return; var a=document.activeElement; if(a&&['INPUT','SELECT','TEXTAREA'].indexOf(a.tagName)>-1) return;
+  if(e.key==='Escape'&&OF.open){ e.preventDefault(); e.stopPropagation(); OF.open=false; calc(); }
+  else if((e.key==='h'||e.key==='H')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ e.preventDefault(); OF.vis=!OF.vis; calc(); } },true);
+if(pslide) setInterval(ofClock,1000);
+(function(){ var q=location.search, z=/[?&]prazo=(3|6|12)(&|$)/.exec(q), y=/[?&]plano=(\d+)/.exec(q);
+  if(z) D.term=num(z[1]); if(y&&PLN[y[1]]) D.plano=num(y[1]);
+  $$('[data-in]').forEach(function(el){ var k=el.getAttribute('data-in'); if(k in D) el.value=D[k]; });
+  if(pslide&&OF.vis&&/[?&]ofv=1/.test(q)&&PROD[pslide.getAttribute('data-view')]) OF.open=true;
+  calc(); })();
 function countUp(slide){ $$('[data-count]',slide).forEach(function(el){ var to=num(el.getAttribute('data-count')), pre=el.getAttribute('data-prefix')||'', suf=el.getAttribute('data-suffix')||''; if(QA){ el.textContent=pre+to.toLocaleString('pt-BR')+suf; return; } var t0=null,dur=1400; function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/dur); p=1-Math.pow(1-p,3); el.textContent=pre+Math.round(to*p).toLocaleString('pt-BR')+suf; if(p<1) requestAnimationFrame(step);} requestAnimationFrame(step); }); }
 
 var CASES={
