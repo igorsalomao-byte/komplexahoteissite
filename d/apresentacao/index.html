@@ -2128,7 +2128,7 @@ html.mob .ofcta{justify-content:center}
 var QA=/[?&]qa/.test(location.search); if(QA) document.body.classList.add('qa');
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var brl=function(n){return 'R$ '+Math.round(n).toLocaleString('pt-BR')}; function num(v){var n=parseFloat(v);return isNaN(n)?0:n}
-var DISC={3:0,6:.05,12:.10}; function eff(base,t){ var d=(typeof OF!=='undefined'&&OF&&OF.vis)?(t===3?.10:0):(DISC[t]||0); return Math.round(base*(1-d)/10)*10; }
+var DISC={3:0,6:.05,12:.10}; function eff(base,t){ var d=(typeof OF!=='undefined'&&OF&&OF.vis)?0:(DISC[t]||0); return Math.round(base*(1-d)/10)*10; }
 var PF=window.KX_PF==='com'?'com':'exp';
 var D=PF==='com'?{term:6,plano:1470,verba:1000,diaria:250,uhs:60,ocup:60,npr:2.5,ocupSem:78,ocupFds:30,pctOta:60,ocupSemMeta:88,pctOtaMeta:35}:{term:6,plano:2350,diaria:650,uhs:15,verba:3000,dpr:2.5,ocup:60,pctOta:70,ocupMeta:70,diariaMeta:700};
 function calcExp(){ var mensal=eff(num(D.plano),D.term), ticket=D.diaria*D.dpr, custo=mensal+D.verba, diarias=D.diaria>0?Math.ceil(custo/D.diaria):0, reservas=ticket>0?Math.ceil(custo/ticket):0, cada=reservas>0?30/reservas:0, pct=D.uhs>0?diarias/(D.uhs*30)*100:0, migValor=mensal/0.18, migReservas=ticket>0?Math.ceil(migValor/ticket):0;
@@ -2214,7 +2214,7 @@ function ofVal(v){ var els=$$('[data-hj="val"]',pslide), from=OF.val||0; OF.val=
   var t0=null; (function st(ts){ if(t0===null) t0=ts||0; var q=Math.min(1,((ts||0)-t0)/420), e=1-Math.pow(1-q,3); els.forEach(function(el){ el.textContent=brl(from+(v-from)*e); }); if(q<1) OF.raf=requestAnimationFrame(st); })(); }
 function ofPick(pl){ var tc=pl.getAttribute('data-tcard'); if(tc){ D.plano=1470; D.term=num(tc); $$('[data-in="term"]').forEach(function(o){o.value=D.term;}); } else D.plano=num(pl.getAttribute('data-plan'));
   $$('[data-in="plano"]').forEach(function(o){o.value=D.plano;}); }
-function syncOf(){ if(!pslide||!OF) return; var v=pslide.getAttribute('data-view'), t=D.term, bn=ofG(t), mt=t+bn, base=num(D.plano), m=eff(base,t), tot=m*t, gv=bn?m*bn:Math.round(base*t-tot);
+function syncOf(){ if(!pslide||!OF) return; var v=pslide.getAttribute('data-view'), t=D.term, bn=ofG(t), mt=t+bn, base=num(D.plano), m=eff(base,t), tot=m*t, gv=bn?m*bn:Math.round(tot*.1), pg=tot-(bn?0:gv);
   if(!PROD[v]||!OF.vis) OF.open=false;
   pslide.classList.toggle('hj',OF.vis); pslide.classList.toggle('of',OF.open);
   var k=ofProd(base), P=PROD[k], nome=PNAME[k]+(k==='comercial'?'':' · '+(PLN[base]||[''])[0]);
@@ -2231,7 +2231,7 @@ function syncOf(){ if(!pslide||!OF) return; var v=pslide.getAttribute('data-view
   /* a etiqueta de cada cartão de plano */
   $$('.plan',pslide).forEach(function(pl){ var tc=pl.getAttribute('data-tcard'), tt=tc?num(tc):t, b=tc?1470:num(pl.getAttribute('data-plan')), mm=eff(b,tt), g=ofG(tt), x=$('.phj',pl);
     if(!x){ x=document.createElement('div'); x.className='phj'; x.innerHTML='<b></b><u></u>'; pl.insertBefore(x,$('ul',pl)); }
-    $('b',x).textContent=g?'+'+ofMes(g)+' grátis':'10% de desconto'; $('u',x).innerHTML='vale <strong>'+brl(g?mm*g:b*tt-mm*tt)+'</strong>'; });
+    $('b',x).textContent=g?'+'+ofMes(g)+' grátis':'10% de desconto'; $('u',x).innerHTML='vale <strong>'+brl(g?mm*g:Math.round(mm*tt*.1))+'</strong>'; });
   /* a faixa: o presente do plano selecionado */
   if(PLN[base]){ $$('[data-hj="mes"]',pslide).forEach(function(e){ e.textContent=bn?'+'+ofMes(bn)+' grátis':'10% de desconto'; });
     $$('[data-hj="frase"]',pslide).forEach(function(e){ e.textContent=(k==='comercial'?PNAME[k]:PLN[base][0])+(bn?' · paga '+t+', leva '+mt+' meses':' · '+t+' meses com 10% off'); });
@@ -2239,7 +2239,7 @@ function syncOf(){ if(!pslide||!OF) return; var v=pslide.getAttribute('data-view
   ofClock();
   if(!OF.open||!PLN[base]) return;
   /* a tela da oferta */
-  ofSet('bonus',bn?'+'+ofMes(bn)+' grátis.':'10% de desconto.'); ofSet('frase',bn?mt+' meses pelo preço de '+t+'.':t+' meses com 10% de desconto.'); ofSet('subl',bn?'O preço não muda. O presente é tempo de serviço: ':'Fechando hoje, a mensalidade cai: ');
+  ofSet('bonus',bn?'+'+ofMes(bn)+' grátis.':'10% de desconto.'); ofSet('frase',bn?mt+' meses pelo preço de '+t+'.':t+' meses com 10% de desconto.'); ofSet('subl',bn?'O preço não muda. O presente é tempo de serviço: ':'O desconto entra no total do contrato: ');
   ofSet('prod',PNAME[k]); ofSet('fine',OFINE[k]||OFINE0,true);
   ofSet('lt','MOTOR'.split('').map(function(c,i){ return '<i class="'+(PLN[base][1].charAt(i)==='1'?'on':'')+'">'+c+'</i>'; }).join(''),true);
   if(OF.pk!==k){ OF.pk=k; ofSet('plans',P.plans.map(function(x){ return '<button type="button" data-ofplan="'+x+'">'+PLN[x][0].replace(' por mês','')+'</button>'; }).join(''),true);
@@ -2250,9 +2250,9 @@ function syncOf(){ if(!pslide||!OF) return; var v=pslide.getAttribute('data-view
   if(OF.key!==key){ OF.key=key; var h='';
     for(var i=1;i<=mt;i++){ var g=i>t; h+='<div class="mo'+(g?' g':'')+'" style="--i:'+(i-1)+'">'+GIFT+'<small>Mês</small><b>'+i+'</b><span>'+(g?'Grátis':brl(m))+'</span></div>'; }
     $$('[data-of="months"]',pslide).forEach(function(el){ el.className='ofm'+(mt<=4?' c4':mt>8?' c16':''); el.innerHTML=h; }); }
-  ofSet('tot',brl(tot)); ofSet('parc',t+'x de '+brl(m)+' no cartão');
+  ofSet('tot',brl(pg)); ofSet('parc',bn?t+'x de '+brl(m)+' no cartão':'já com os 10% de desconto');
   ofSet('gift',brl(gv)); ofSet('giftl',bn?ofMes(bn)+' de serviço':'de desconto');
-  ofSet('leva',mt+' meses'); ofSet('efl',brl(tot+gv)+' em serviço'); }
+  ofSet('leva',mt+' meses'); ofSet('efl',brl(pg+gv)+' em serviço'); }
 $$('[data-of-close]').forEach(function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); OF.open=false; calc(); b.blur(); }); });
 /* Esc fecha a tela e volta aos planos; H esconde ou mostra a oferta no slide de preços */
 document.addEventListener('keydown',function(e){ if(!pslide||!pslide.classList.contains('on')) return; var a=document.activeElement; if(a&&['INPUT','SELECT','TEXTAREA'].indexOf(a.tagName)>-1) return;
