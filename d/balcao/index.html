@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balcão que Vende · Komplexa Hotéis</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Balcão que Vende · Komplexa Hotéis">
+<meta property="og:description" content="Sua recepção oferecendo upgrade, experiência e late check-out para o hóspede certo.">
+<meta property="og:image" content="https://komplexahoteis.com/d/balcao/og.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* Visual das apresentações comerciais da Komplexa (base: metodo-motor). */
+:root{--bg:#060E1A;--bg2:#0A1526;--card:#0E1B30;--line:#1C2E4C;--text:#ECECEC;--muted:#9AA6B8;--accent:#24D5FF;--blue:#1670C3;
+--grad:linear-gradient(90deg,#1670C3 0%,#1099E9 48%,#24D5FF 100%);--glow:rgba(36,213,255,.32);--glow2:rgba(22,112,195,.45);
+--disc:#7E93B0;--up:#24D5FF;--cross:#3DCB8E;--down:#F5B219;--bridge:#FF8AA8;
+--font:"Plus Jakarta Sans",system-ui,sans-serif;--display:"Bebas Neue","Plus Jakarta Sans",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#02060D;color:var(--text);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow:hidden}
+.viewport{position:fixed;inset:0 0 56px 0;overflow:hidden}
+.qa .viewport{inset:0}
+.deck{width:1280px;height:720px;position:absolute;left:50%;top:50%;margin:-360px 0 0 -640px;transform-origin:center center}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:34px 64px 26px;overflow:hidden;border-radius:6px;background:radial-gradient(800px 420px at 85% 15%,var(--glow2),transparent 60%),radial-gradient(520px 320px at 8% 95%,var(--glow),transparent 60%),var(--bg)}
+.slide.on{display:flex}
+h1 b,h2 b{font-weight:inherit}
+h1 b,h2 b,.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shead{display:flex;justify-content:space-between;align-items:center;height:30px;flex:none}
+.logo{display:flex;align-items:center;gap:8px;font:800 16px var(--font);letter-spacing:-.3px;color:#fff}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--grad);display:inline-block}
+.eb{font:700 11px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.sbody{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:8px 0;position:relative}
+.sfoot{display:flex;justify-content:flex-end;font-size:11.5px;color:#6E7D92;height:18px;flex:none}
+h1{font:800 50px/1.08 var(--font);letter-spacing:-1.2px;margin:0;color:#fff}
+h2{font:800 34px/1.12 var(--font);letter-spacing:-.8px;margin:0 0 6px;color:#fff}
+.sub{color:#CFD6E0;font-size:16px;max-width:62ch;margin:10px 0 0}
+.badge{display:inline-block;border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:5px 11px;font:700 10.5px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.35);align-self:flex-start}
+.badge b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(36,213,255,.3);background:rgba(10,21,38,.8);border-radius:99px;padding:7px 14px;font:600 12.5px var(--font);color:#E8EEF6}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.k{font:700 10.5px var(--font);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.tagx{position:absolute;right:0;font:700 10px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:rgba(6,14,26,.7)}
+.ctrl{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;justify-content:center;align-items:center;gap:10px;background:#02060D}
+.ctrl button{font:700 13px var(--font);color:#fff;background:#0E1B30;border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer}
+.ctrl span{font:600 12px var(--font);color:var(--muted);min-width:60px;text-align:center}
+.qa .ctrl{display:none}
+
+/* papéis (mockups impressos) */
+.paper{background:#F6F8FB;color:#132139;border-radius:8px;box-shadow:0 30px 60px rgba(0,0,0,.5);position:relative}
+.qr{display:grid;grid-template-columns:repeat(17,1fr);background:#fff;padding:5px;border-radius:4px}
+.qr i{aspect-ratio:1;background:#132139}
+.qr i.o{background:transparent}
+
+/* 1 capa */
+.cover .sbody{flex-direction:row;align-items:center;gap:30px}
+.cover-txt{flex:1 1 600px;display:flex;flex-direction:column}
+.stack{flex:0 0 500px;height:470px;position:relative}
+.stack::before{content:"";position:absolute;inset:20px;background:radial-gradient(55% 55% at 50% 50%,rgba(36,140,255,.35),transparent 70%);filter:blur(30px)}
+.pbook{position:absolute;left:0;top:150px;width:210px;height:290px;z-index:3;border-radius:6px 12px 12px 6px;background:linear-gradient(160deg,#13284A,#0A1526);border:1px solid rgba(36,213,255,.35);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 8px 0 0 rgba(0,0,0,.35);transform:rotate(-7deg);padding:26px 22px 22px 30px;display:flex;flex-direction:column}
+.pbook .top{height:5px;border-radius:5px;background:var(--grad);width:60px}
+.pbook small{font:700 10px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:18px}
+.pbook b{font:400 44px/.9 var(--display);color:#fff;margin-top:8px}
+.pbook span{font:600 13px var(--font);hyphens:none;color:#CFD6E0;margin-top:10px}
+.pbook em{margin-top:auto;font-style:normal;font:700 11px var(--font);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.a5{position:absolute;right:-10px;top:0;width:280px;z-index:1;padding:16px 18px;transform:rotate(5deg)}
+.a5 h5{margin:0 0 8px;font:400 22px/1 var(--display);letter-spacing:.03em;color:#132139;display:flex;justify-content:space-between;align-items:baseline}
+.a5 h5 small{font:700 9px var(--font);letter-spacing:.08em;color:#6B7A92}
+.trow{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #E3E8F0;font:600 11px/1.25 var(--font)}
+.trow i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:800 10px var(--font);font-style:normal;color:#06111F}
+.wa{position:absolute;right:-20px;bottom:-30px;width:250px;z-index:2;transform:rotate(-3deg);background:#0B1628;border:1px solid #2A3D5E;border-radius:18px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.wa .wh{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:10px}.wa .wh i{width:24px;height:24px;border-radius:50%;background:var(--grad)}.wa .wh b{font:700 12px var(--font);color:#fff}
+.wa .wb{background:#1F7A57;border-radius:12px;padding:9px 11px;font:500 12px/1.4 var(--font);color:#fff}
+.wa .wt{display:block;text-align:right;font:700 9.5px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:7px}
+.wt2{align-self:center;font:700 9.5px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tent{position:absolute;right:-20px;bottom:-40px;width:165px;padding:14px;z-index:2;transform:rotate(-3deg);text-align:center}
+.tent small{display:block;font:700 9px var(--font);letter-spacing:.12em;text-transform:uppercase;color:#1670C3}
+.tent b{display:block;font:400 22px/1 var(--display);color:#132139;margin:6px 0 10px}
+.tent .qr{width:78px;margin:0 auto}
+.tent span{display:block;font:600 10.5px/1.3 var(--font);color:#4B5A70;margin-top:8px}
+
+/* 2 recibos */
+.rcpts{display:grid;grid-template-columns:1fr 170px 1fr;align-items:start;margin-top:26px}
+.rc{background:#F6F8FB;color:#132139;padding:24px 28px 32px;font-variant-numeric:tabular-nums;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 14px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/20px 14px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 14px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/20px 14px repeat-x}
+.rc .hd{font:700 11px var(--font);letter-spacing:.12em;text-transform:uppercase;color:#5A6B85;border-bottom:2px dashed #C9D3E1;padding-bottom:12px;margin-bottom:6px;display:flex;justify-content:space-between}
+.rc .ln{display:flex;justify-content:space-between;font:500 17px var(--font);padding:11px 0;border-bottom:1px solid #E3E8F0}
+.rc .ln.mu{color:#9AA8BD}
+.rc .ln.add{color:#0F5FB0;font-weight:700}
+.rc .tot{display:flex;justify-content:space-between;font:800 30px var(--font);letter-spacing:-.8px;padding-top:14px;margin-top:4px;border-top:2px solid #132139}
+.rc.old{opacity:.86}
+.stamp{display:inline-block;margin-top:16px;transform:rotate(-3deg);border:3px solid #D2557A;color:#D2557A;font:800 12px var(--font);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:6px}
+.mid{display:grid;justify-items:center;gap:2px;padding-top:150px;text-align:center}
+.mid b{font:400 50px/1 var(--display)}
+.mid span{font:600 12.5px/1.35 var(--font);color:var(--muted)}
+
+/* 3 como funciona */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.step{background:linear-gradient(180deg,#132646,var(--card));border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;min-height:290px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.step::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--glow);filter:blur(50px)}
+.step .n{position:relative;align-self:flex-start;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:3px 9px;font:700 10px var(--font);letter-spacing:.08em}
+.step .who{position:relative;margin-top:26px;font:700 11px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.step h3{position:relative;font:400 34px/1 var(--display);letter-spacing:.02em;margin:6px 0 10px;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step p{position:relative;margin:0;color:#D8D8D8;font-size:14px;line-height:1.5}
+.step .fix{position:relative;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font:600 12.5px var(--font);color:var(--accent)}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);margin-top:26px;position:relative}
+.tl::before{content:"";position:absolute;left:12%;right:12%;top:7px;height:2px;background:var(--grad);opacity:.7}
+.tl div{text-align:center;position:relative;padding-top:24px}
+.tl div::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#0A1526;border:3px solid var(--accent);box-shadow:0 0 12px var(--glow)}
+.tl b{display:block;font:700 13px var(--font);color:#fff}.tl span{font-size:12px;color:var(--muted)}
+
+/* 4 ficha */
+.two{display:grid;grid-template-columns:1fr 600px;gap:44px;align-items:center}
+.blk{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px}
+.blk li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;font:600 14.5px/1.3 var(--font);color:#fff}
+.blk li i{font-style:normal;width:34px;height:34px;border-radius:9px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:400 20px var(--display);color:var(--accent)}
+.blk li span{display:block;font:500 12.5px var(--font);color:var(--muted)}
+.blk li.on i{background:var(--grad);color:#fff;border-color:transparent}
+.form{border-radius:14px;overflow:hidden;background:#fff;color:#132139;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(36,213,255,.25)}
+.form .br{display:flex;align-items:center;gap:5px;padding:8px 12px;background:#ECEFF3;border-bottom:1px solid #DDE3EA}
+.form .br i{width:9px;height:9px;border-radius:50%;background:#FF5F57}.form .br i:nth-child(2){background:#FEBC2E}.form .br i:nth-child(3){background:#28C840}
+.form .br span{margin-left:8px;flex:1;background:#fff;border-radius:5px;font:500 11px ui-monospace,Menlo,monospace;color:#5B6572;padding:3px 8px}
+.form .bd{padding:18px 22px 20px}
+.form .pr{display:flex;justify-content:space-between;align-items:center;font:700 11px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#6B7A92}
+.form .pb{height:6px;border-radius:6px;background:#E3E8F0;margin:8px 0 14px;overflow:hidden}.form .pb i{display:block;height:100%;width:33%;background:var(--grad)}
+.form h4{margin:0;font:800 20px var(--font);letter-spacing:-.3px}
+.form p{margin:4px 0 12px;font-size:13px;color:#5A6B85}
+.ft{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:12.5px}
+.ft th{text-align:left;font:700 10px var(--font);letter-spacing:.06em;text-transform:uppercase;color:#6B7A92;padding:2px 6px}
+.ft td{padding:6px 8px;background:#F1F4F8}
+.ft td:first-child{border-radius:6px 0 0 6px}.ft td:last-child{border-radius:0 6px 6px 0;background:transparent;text-align:center}
+.ft .ck{display:inline-block;width:15px;height:15px;border-radius:3px;background:#1670C3;vertical-align:-3px}
+.ft .ck.n{background:#fff;border:1.5px solid #9AA8BD}
+.form .ft2{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.form .add{font:700 12px var(--font);color:#1670C3}
+.form .nx{background:var(--grad);color:#fff;font:700 12px var(--font);padding:8px 16px;border-radius:99px}
+
+/* 5 playbook */
+.pbwrap{position:relative;height:420px}
+.spread{position:absolute;left:190px;top:30px;width:480px;height:340px;display:grid;grid-template-columns:1fr 1fr;border-radius:6px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6);transform:rotate(2deg)}
+.spread>div{background:#F6F8FB;color:#132139;padding:20px;position:relative}
+.spread>div:first-child{border-right:1px solid #D5DCE6;background:linear-gradient(90deg,#F6F8FB 85%,#E4E9F0)}
+.spread .cp{font:700 9px var(--font);letter-spacing:.1em;text-transform:uppercase;color:#1670C3}
+.spread h6{margin:6px 0 8px;font:400 25px/1 var(--display);letter-spacing:.02em}
+.spread .q{font:600 13px/1.4 var(--font);background:#EAF4FD;border-left:3px solid #1670C3;padding:8px 10px;border-radius:4px;margin-bottom:8px}
+.spread .r{font:500 11px/1.45 var(--font);color:#4B5A70}
+.spread .r b{color:#132139}
+.spread .num{position:absolute;bottom:10px;font:600 9px var(--font);color:#9AA8BD}
+.pbwrap .pbook{left:-10px;top:70px;transform:rotate(-8deg);width:180px;height:260px;z-index:2;padding:22px 16px 18px 24px}
+.pbwrap .pbook b{font-size:38px}
+.chap{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:16px}
+.chap div{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:center;background:#0E1B30;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:600 13px/1.25 var(--font);color:#fff}
+.chap i{font-style:normal;font:400 22px var(--display);color:var(--accent)}
+.note{margin-top:14px;background:rgba(36,213,255,.08);border:1px solid rgba(36,213,255,.3);border-radius:12px;padding:10px 14px;font-size:13.5px;color:#E8EEF6;line-height:1.45}
+.note b{color:var(--accent)}
+
+/* 6 sete tempos */
+.lane{display:grid;grid-template-columns:86px repeat(7,1fr);gap:9px;margin-top:18px}
+.lane .lb{font:700 10.5px/1.3 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center}
+.lane .h{background:#0E1B30;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:12.5px;line-height:1.35;color:var(--muted);min-height:88px}
+.lane .h strong{display:block;color:#fff;font:700 12.5px var(--font);margin-bottom:3px}
+.lane .rail{grid-column:2/9;grid-row:2;height:2px;align-self:center;background:var(--grad);opacity:.7}
+.lane .n{display:grid;place-items:center;height:44px}
+.lane .n b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:400 22px var(--display);color:#06111F;position:relative;z-index:1}
+.lane .f{border-radius:12px;padding:12px;font:600 15px/1.35 var(--font);color:#fff;min-height:146px;border:1px solid;background:linear-gradient(180deg,#132646,#0E1B30)}
+.lane .fn{font:700 10.5px var(--font);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 0;border-radius:8px}
+.after{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.after b{font:700 13px var(--font);color:var(--accent);margin-right:4px}
+
+/* 7 matriz */
+.mxn{align-self:center;font:600 11px/1.35 var(--font);color:var(--muted)}
+.mx{display:grid;grid-template-columns:190px repeat(3,1fr);gap:9px;margin-top:20px}
+.mx .ch{font:400 22px var(--display);letter-spacing:.04em;padding:0 4px 6px;border-bottom:2px solid}
+.mx .rh{background:linear-gradient(180deg,#132646,#0E1B30);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;align-content:center}
+.mx .rh b{font:700 15px var(--font);color:#fff}.mx .rh i{font-style:normal;font-size:11.5px;color:var(--muted)}
+.mx .c{background:#0E1B30;border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:500 14px var(--font);color:#E8EEF6;min-height:64px}
+.mx .c b{font:800 14px var(--font);white-space:nowrap}
+
+/* 8 kit */
+.kit{display:grid;grid-template-columns:1.12fr 1.12fr .92fr .92fr;gap:24px;margin-top:20px;align-items:end}
+.ki{display:flex;flex-direction:column;gap:12px}
+.ki .who{font:700 10px var(--font);letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px;align-self:flex-start;margin-top:6px}
+.ki .who.r{background:rgba(36,213,255,.12);color:var(--accent);border:1px solid rgba(36,213,255,.35)}
+.ki .who.h{background:rgba(255,138,168,.12);color:var(--bridge);border:1px solid rgba(255,138,168,.4)}
+.ki .meta b{display:block;font:700 15px var(--font);color:#fff}
+.ki .meta span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+.ki .meta em{display:inline-block;margin-top:6px;font-style:normal;font:700 10.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:#CFD6E0;border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.m-a5{height:196px;padding:12px 14px;transform:rotate(-2deg)}
+.m-a5 h5{margin:0 0 4px;font:400 18px/1 var(--display);letter-spacing:.03em}
+.m-a5 .trow{font-size:10px;padding:3px 0;grid-template-columns:15px 1fr;gap:6px}
+.m-a5 .trow i{width:15px;height:15px;font-size:8px}
+.m-a4{height:250px;padding:12px 14px;transform:rotate(1.5deg)}
+.m-a4 h5{margin:0;font:400 18px/1 var(--display);border-bottom:2px solid #132139;padding-bottom:4px;display:flex;justify-content:space-between;align-items:baseline}
+.m-a4 h5 small{font:600 8px var(--font);color:#6B7A92;letter-spacing:.06em}
+.m-a4 .s{font:700 7.5px var(--font);letter-spacing:.1em;text-transform:uppercase;color:#6B7A92;margin:8px 0 3px}
+.m-a4 .r{display:flex;justify-content:space-between;font:500 9.5px var(--font);padding:3px 0;border-bottom:1px solid #E3E8F0}
+.m-a4 .r b{color:#0F5FB0}
+.m-a4 .r i{display:inline-block;width:8px;height:8px;border:1px solid #8696AE;border-radius:2px;margin-left:3px}
+.m-a4 .r i.on{background:#1670C3;border-color:#1670C3}
+.m-a4 .of{margin-top:6px;background:#FFF4D6;border-left:3px solid #E0A82E;padding:5px 7px;font:600 9px var(--font)}
+.m-tent{height:222px;padding:14px 12px;text-align:center;transform:rotate(-1.5deg);border-top:6px solid #1670C3}
+.m-tent small{display:block;font:700 7.5px var(--font);letter-spacing:.12em;text-transform:uppercase;color:#1670C3}
+.m-tent b{display:block;font:400 20px/1 var(--display);margin:4px 0 6px}
+.m-tent .it{font:600 9.5px/1.6 var(--font);color:#4B5A70;text-align:left;padding:0 4px}
+.m-tent .it span{display:flex;justify-content:space-between}
+.m-tent .it span b{display:inline;font:800 9.5px var(--font);margin:0;color:#132139}
+.m-tent .qr{width:58px;margin:8px auto 0}
+.m-co{height:186px;padding:14px;transform:rotate(2deg);background:linear-gradient(170deg,#0F2A4F,#0A1526);color:#fff;border:1px solid rgba(36,213,255,.35)}
+.m-co small{display:block;font:700 7.5px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.m-co b{display:block;font:400 26px/.95 var(--display);margin:6px 0}
+.m-co span{display:block;font:600 9.5px/1.4 var(--font);color:#CFD6E0}
+.m-co .row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
+.m-co .qr{width:52px}
+.m-co .cd{font:800 11px var(--font);background:var(--grad);border-radius:6px;padding:4px 8px;color:#fff}
+.kitfoot{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kitfoot div{background:#0E1B30;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13px;color:#CFD6E0;line-height:1.4}
+.kitfoot b{display:block;font:700 11px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+
+/* 9 cartão frente e verso */
+.fv2{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:18px}
+.side{display:flex;flex-direction:column;gap:10px}
+.side .lab{font:700 11px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.big5{padding:18px 20px;height:410px}
+.big5 h5{margin:0 0 8px;font:400 26px/1 var(--display);letter-spacing:.03em;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #132139;padding-bottom:6px}
+.big5 h5 small{font:700 9.5px var(--font);letter-spacing:.08em;color:#6B7A92}
+.big5 .trow{font-size:12.5px;padding:7px 0;grid-template-columns:24px 92px 1fr;gap:10px}
+.big5 .trow i{width:24px;height:24px;font-size:11px}
+.big5 .trow strong{font:800 10.5px var(--font);letter-spacing:.04em;text-transform:uppercase;color:#4B5A70}
+.big5 .rule{margin-top:12px;background:#FFF4D6;border-radius:6px;padding:9px 11px;font:600 11.5px var(--font);color:#5A4A12}
+.esc{display:grid;grid-template-columns:80px 1fr 1fr;font-size:12px;margin-top:4px}
+.esc div{padding:7px 6px;border-bottom:1px solid #E3E8F0}
+.esc .h{font:800 9px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#6B7A92}
+.esc .p{font-weight:800}
+.obj{margin-top:14px}
+.obj .t{font:800 9.5px var(--font);letter-spacing:.1em;text-transform:uppercase;color:#6B7A92;margin-bottom:4px}
+.obj div.o{display:grid;grid-template-columns:104px 1fr;gap:8px;font-size:12px;padding:7px 0;border-bottom:1px solid #E3E8F0}
+.obj div.o b{color:#D2557A}
+
+/* 10 certificação */
+.cert{display:grid;grid-template-columns:1fr 340px;gap:44px;align-items:center}
+.flow{display:grid;gap:14px;margin-top:16px}
+.before{display:flex;gap:12px;align-items:center;border:1px dashed #3A4D6C;border-radius:12px;padding:12px 16px;color:var(--muted);font-size:14px}
+.before b{color:#FF8A8A;font:700 12px var(--font);letter-spacing:.08em;text-transform:uppercase}
+.stp{display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:center}
+.stp .dy{height:62px;border-radius:14px;background:var(--grad);display:grid;place-items:center;text-align:center;font:400 22px/1 var(--display);color:#fff;box-shadow:0 10px 26px var(--glow2)}
+.stp b{display:block;font:700 17px var(--font);color:#fff}.stp i{font-style:normal;font-size:13.5px;color:var(--muted)}
+.phone{border-radius:36px;border:2px solid #2A3D5E;background:#0B1628;padding:16px 14px;height:500px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.phone .ph{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.phone .av{width:34px;height:34px;border-radius:50%;background:var(--grad)}
+.phone .ph b{font:700 13.5px var(--font);display:block}.phone .ph i{font-style:normal;font-size:11px;color:var(--muted)}
+.bub{border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.4;max-width:88%}
+.bub.me{align-self:flex-end;background:#1F7A57}
+.bub.ai{background:#14243E;border:1px solid var(--line)}
+.wave{display:flex;gap:3px;align-items:center;height:26px}
+.wave i{display:block;width:3px;border-radius:2px;background:#BDF3D6}
+.rub{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.rub span{height:22px;border-radius:5px;display:grid;place-items:center;font:800 10.5px var(--font);color:#06111F}
+.score{font:400 34px/1 var(--display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* 11 todo mês */
+.month{display:grid;grid-template-columns:430px 1fr;gap:28px;margin-top:18px;align-items:stretch}
+.rhy{display:grid;gap:10px}
+.rh2{display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:center;background:#0E1B30;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.rh2 .w{font:400 20px/1 var(--display);letter-spacing:.03em;color:var(--accent)}
+.rh2 b{display:block;font:700 14.5px var(--font);color:#fff}.rh2 span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block}
+.dash{background:linear-gradient(160deg,#132646,#0E1B30);border:1px solid var(--line);border-radius:18px;padding:18px 22px;position:relative}
+.dash .tg{position:absolute;right:16px;top:14px;font:700 9.5px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.big{font:800 64px/1 var(--font);letter-spacing:-2.5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:4px}
+.big small{font:600 18px var(--font);letter-spacing:0;-webkit-text-fill-color:#CFD6E0}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.st3 div{background:rgba(6,14,26,.55);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.st3 b{display:block;font:800 22px/1 var(--font);color:#fff}.st3 span{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.3}
+.hb{display:grid;grid-template-columns:118px 1fr 70px;gap:10px;align-items:center;margin-top:10px;font-size:12.5px;color:#CFD6E0}
+.hb .t{height:10px;border-radius:99px;background:#1B2A44;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--grad)}
+.hb b{font:800 13px var(--font);color:#fff;text-align:right}
+
+/* 12 como começa */
+.lan{display:grid;grid-template-columns:1fr 330px;gap:22px;margin-top:16px;align-items:stretch}
+.deliv{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dl{background:linear-gradient(180deg,#132646,#0E1B30);border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-height:190px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.dl::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--glow);filter:blur(50px)}
+.dl .n{position:relative;align-self:flex-start;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:3px 9px;font:700 10px var(--font);letter-spacing:.08em}
+.dl h3{position:relative;margin:auto 0 6px;font:400 26px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dl p{position:relative;margin:0;font-size:13px;color:#D8D8D8;line-height:1.45}
+.gar{background:linear-gradient(180deg,#132646,#0E1B30);border:1px solid rgba(36,213,255,.55);border-radius:22px;padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 0 0 6px rgba(36,213,255,.07)}
+.gar .sh{width:58px;height:58px;border-radius:50%;background:linear-gradient(160deg,#3DCB8E,#1B8F5F);display:grid;place-items:center;font:800 24px var(--font);color:#fff}
+.gar .p{font:400 84px/1 var(--display);letter-spacing:.01em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:6px}
+.gar .lb{font:700 11px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+.gar h4{margin:12px 0 6px;font:800 18px/1.3 var(--font);color:#fff}
+.gar p{margin:0;font-size:12.5px;color:#C9D3E0;line-height:1.45}
+.gar ul{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);align-self:stretch;text-align:left;display:grid;gap:5px}
+.gar .yl{align-self:flex-start;font:700 10px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.gar .yl+ul{margin-top:6px;padding-top:0;border:0}
+.gar li{font:600 13px var(--font);color:#fff}.gar li::before{content:"✓ ";color:var(--accent)}
+
+/* 13 quando se paga */
+.calc{display:grid;grid-template-columns:380px 1fr;gap:26px;margin-top:18px;align-items:stretch}
+.inpanel{background:#0E1B30;border:1px solid var(--line);border-radius:18px;padding:22px}
+.inpanel h4{margin:0 0 16px;font:700 11px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.fld{margin-bottom:22px}
+.fld label{display:flex;justify-content:space-between;font:600 13px var(--font);color:#CFD6E0;margin-bottom:8px}
+.fld label output{font:800 14px var(--font);color:#fff}
+.fld input{width:100%;accent-color:#24D5FF}
+.inpanel .hint{font-size:12px;color:var(--muted);line-height:1.45;border-top:1px dashed var(--line);padding-top:12px}
+.hero{background:linear-gradient(160deg,#132646,#0E1B30);border:1px solid var(--line);border-radius:18px;padding:24px 28px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:var(--glow);filter:blur(60px)}
+.hero .hb2{position:relative;font:800 84px/1 var(--font);letter-spacing:-3px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .hb2 small{font:600 22px var(--font);letter-spacing:-.5px;-webkit-text-fill-color:#fff}
+.hero p{position:relative;margin:6px 0 0;font-size:15px;color:#E8EEF6}
+.cmp{position:relative;margin-top:22px;display:grid;gap:12px}
+.cmp .r{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center;font:600 13px var(--font);color:#CFD6E0}
+.cmp .t{height:36px;border-radius:10px;background:#1B2A44;position:relative;overflow:hidden}
+.cmp .t i{position:absolute;left:0;top:0;bottom:0;border-radius:10px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font:800 13px var(--font);font-style:normal;color:#06111F;min-width:96px;white-space:nowrap}
+.sent{position:relative;margin-top:18px;font-size:14px;color:#E8EEF6;background:rgba(36,213,255,.08);border:1px solid rgba(36,213,255,.3);border-radius:12px;padding:12px 14px}
+.sent b{color:var(--accent)}
+
+/* 14 investimento */
+.pw{display:grid;place-items:center;position:relative;height:100%}
+.pcard{position:relative;overflow:hidden;width:640px;background:linear-gradient(180deg,#132646 0%,#0E1B30 100%);border:1px solid rgba(36,213,255,.55);border-radius:26px;padding:26px 32px 24px;box-shadow:0 0 0 8px rgba(36,213,255,.07),0 40px 90px rgba(0,0,0,.6);z-index:2}
+.pcard::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.pcard .tag{display:inline-block;font:800 10.5px var(--font);letter-spacing:.1em;text-transform:uppercase;color:#06111F;background:var(--grad);border-radius:99px;padding:5px 12px}
+.pcard h3{margin:12px 0 2px;font:700 22px var(--font);color:#fff}
+.pcard .who{font-size:13px;color:var(--muted)}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 4px}
+.prices div{border-radius:14px;padding:12px 16px;background:rgba(6,14,26,.5);border:1px solid var(--line)}
+.prices .k{margin-bottom:4px}
+.prices b{font:800 46px/1 var(--font);letter-spacing:-2px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prices b small{font:600 14px var(--font);letter-spacing:0;-webkit-text-fill-color:#fff}
+.pcard ul{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:7px 16px}
+.pcard li{position:relative;padding-left:24px;font:500 13px/1.35 var(--font);color:#E8EEF6}
+.pcard li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:var(--grad)}
+.pcard li::after{content:"";position:absolute;left:5px;top:6px;width:6px;height:3px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.pcard .cta{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:16px}
+.pcard .btnp{background:var(--grad);color:#fff;font:700 14px var(--font);border-radius:99px;padding:12px 22px;box-shadow:0 10px 30px var(--glow2);white-space:nowrap}
+.addon{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(6,14,26,.5);border:1px dashed var(--line);font:500 12.5px/1.45 var(--font);color:#C9D3E0}.addon b{color:#fff}.addon span{color:var(--accent);font-weight:700}
+.pcard .fine{font-size:11.5px;color:var(--muted)}
+.float{position:absolute;background:#fff;color:#111;font:800 12px var(--font);border-radius:12px;padding:8px 12px;box-shadow:0 16px 34px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));z-index:3}
+</style>
+</head>
+<body>
+<div class="viewport" id="vp"><div class="deck" id="deck">
+
+<!-- 1 CAPA -->
+<section class="slide cover" aria-label="Capa">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb" data-lead-nome="Apresentação · ">Balcão que Vende</span></div>
+  <div class="sbody">
+    <div class="cover-txt">
+      <span class="badge">Treinamento de <b>vendas na recepção</b> para hotéis e pousadas</span>
+      <h1 style="margin-top:16px">Sua recepção oferecendo <b>upgrade, experiência e late check-out</b> para o hóspede&nbsp;certo.</h1>
+      <p class="sub">Você lista tudo o que o hotel pode vender. Nós entregamos o playbook, o cartão do balcão, as mensagens para o hóspede e o treino. A recepção oferece enquanto preenche a FNRH.</p>
+      <div class="pills"><span class="pill">Playbook com as ofertas do seu hotel</span><span class="pill">Implantação única em 21 dias</span><span class="pill">Venda lançada no PMS</span></div>
+    </div>
+    <div class="stack">
+      <div class="pbook"><div class="top"></div><small>Seu Hotel</small><b>Playbook do Balcão</b><span>Os 7 tempos do check&#8209;in, as ofertas e as falas da sua recepção.</span><em>Komplexa · edição 1</em></div>
+      <div class="paper a5"><h5>Cartão do Balcão <small>A5 · FRENTE</small></h5>
+        <div class="trow"><i style="background:#7E93B0">1</i>“É a primeira vez de vocês aqui?”</div>
+        <div class="trow"><i style="background:#7E93B0">2</i>“Vieram comemorar algo?”</div>
+        <div class="trow"><i style="background:#24D5FF">3</i>“Hoje tenho a suíte com hidro livre.”</div>
+        <div class="trow"><i style="background:#3DCB8E">4</i>“O jantar a dois de hoje está lindo.”</div>
+        <div class="trow"><i style="background:#F5B219">5</i>“Ou um espumante no quarto.”</div>
+        <div class="trow"><i style="background:#24D5FF">6</i>“Querem ficar até as 15h?”</div>
+        <div class="trow" style="border:0"><i style="background:#FF8AA8">7</i>“Posso salvar o WhatsApp de vocês?”</div>
+      </div>
+      <div class="wa"><div class="wh"><i></i><b>Seu Hotel · recepção</b></div><div class="wb">Oi, Marina! Amanhã vocês chegam. A suíte com hidro ficou livre: +R$&nbsp;180 por noite. Querem que eu reserve?</div><span class="wt">1 dia antes da chegada</span></div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+<!-- 2 PROBLEMA -->
+<section class="slide" aria-label="O problema">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb">01 · O que fica na mesa</span></div>
+  <div class="sbody">
+    <h2>O hóspede já está no balcão. <b>Hoje ele só recebe a chave.</b></h2>
+    <div class="rcpts">
+      <div class="rc old">
+        <div class="hd"><span>Conta do hóspede · hoje</span><span>2 noites</span></div>
+        <div class="ln"><span>Diária, suíte standard (2×)</span><span>R$ 1.400</span></div>
+        <div class="ln mu"><span>Nenhum extra oferecido</span><span>R$ 0</span></div>
+        <div class="ln mu"><span>Contato salvo para a próxima</span><span>não</span></div>
+        <div class="tot"><span>Total</span><span>R$ 1.400</span></div>
+      </div>
+      <div class="mid"><b class="gt">+R$ 740</b><span>mesma estadia,<br>mesmo hóspede<br><br>valores de exemplo</span></div>
+      <div class="rc">
+        <div class="hd"><span>Conta do hóspede · com o Balcão</span><span>2 noites</span></div>
+        <div class="ln"><span>Diária, suíte standard (2×)</span><span>R$ 1.400</span></div>
+        <div class="ln add"><span>+ Upgrade para suíte com hidro (2×)</span><span>R$ 360</span></div>
+        <div class="ln add"><span>+ Jantar a dois</span><span>R$ 260</span></div>
+        <div class="ln add"><span>+ Late check-out até 15h</span><span>R$ 120</span></div>
+        <div class="tot"><span>Total</span><span>R$ 2.140</span></div>
+        <div class="stamp">Contato salvo, com consentimento</div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+<!-- 3 COMO FUNCIONA -->
+<section class="slide" aria-label="Como funciona">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb">02 · Como funciona</span></div>
+  <div class="sbody">
+    <h2>Você preenche uma ficha. <b>Nós entregamos a recepção treinada para vender.</b></h2>
+    <div class="steps">
+      <div class="step"><span class="n">PASSO 01</span><div class="who">Você preenche</div><h3>A ficha do hotel</h3><p>Tudo o que o hotel pode vender: quartos, experiências, horários, parceiros e a sua recepção. Depois, 45 minutos de conversa com a gente.</p><div class="fix">Você: ficha, uma conversa e duas aprovações</div></div>
+      <div class="step"><span class="n">PASSO 02</span><div class="who">Nós montamos</div><h3>Playbook, cartão e mensagens</h3><p>O Playbook do Balcão com as ofertas, os preços e as falas do seu hotel, o cartão para imprimir e as mensagens de WhatsApp para o hóspede.</p><div class="fix">Você aprova no grupo do WhatsApp</div></div>
+      <div class="step"><span class="n">PASSO 03</span><div class="who">Sua recepção vende</div><h3>Treino e certificação</h3><p>Duas aulas ao vivo, certificação de cada recepcionista e os códigos das ofertas no PMS. 30 dias depois, revisamos com o relatório.</p><div class="fix">Implantação única, sem mensalidade</div></div>
+    </div>
+    <div class="tl">
+      <div><b>Dia 1</b><span>ficha preenchida</span></div>
+      <div><b>Dia 7</b><span>cardápio de ofertas aprovado</span></div>
+      <div><b>Dia 14</b><span>playbook, cartão e mensagens</span></div>
+      <div><b>Dia 21</b><span>recepção certificada</span></div>
+      <div><b>Dia 51</b><span>revisão com o seu PMS</span></div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+<!-- 4 FICHA -->
+<section class="slide" aria-label="A ficha">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb">03 · O que você preenche</span></div>
+  <div class="sbody">
+    <div class="two">
+      <div>
+        <h2>A ficha do hotel: <b>tudo o que dá para vender.</b></h2>
+        <p class="sub" style="font-size:15px">Formulário online em 6 blocos. Não precisa ter preço de tudo: o que faltar a gente define junto na conversa.</p>
+        <ul class="blk">
+          <li><i>1</i><div>Quartos e categorias<span>quantos, diária, diferença para upgrade</span></div></li>
+          <li class="on"><i>2</i><div>Experiências e serviços<span>jantar, spa, decoração: preço, custo, horário</span></div></li>
+          <li><i>3</i><div>Horários e políticas<span>late check-out, early check-in, noite extra</span></div></li>
+          <li><i>4</i><div>Parceiros da região<span>passeios e transfer, com comissão para o hotel</span></div></li>
+          <li><i>5</i><div>Hóspedes e temporadas<span>perfis que mais recebe, baixa, feriados</span></div></li>
+          <li><i>6</i><div>A sua recepção<span>quem atende, turnos, PMS, como lança extras</span></div></li>
+        </ul>
+      </div>
+      <div class="form">
+        <div class="br"><i></i><i></i><i></i><span>komplexahoteis.com/ficha/seu-hotel</span></div>
+        <div class="bd">
+          <div class="pr"><span>Bloco 2 de 6</span><span>Experiências e serviços</span></div>
+          <div class="pb"><i></i></div>
+          <h4>O que o hóspede pode comprar durante a estadia?</h4>
+          <p>Uma linha por item. Marque o que a recepção pode oferecer no check-in.</p>
+          <table class="ft">
+            <tr><th>Item</th><th>Preço</th><th>Custo</th><th>Quando</th><th>No check-in</th></tr>
+            <tr><td>Jantar a dois</td><td>R$ 260</td><td>R$ 110</td><td>19h–22h</td><td><span class="ck"></span></td></tr>
+            <tr><td>Massagem relaxante</td><td>R$ 220</td><td>R$ 90</td><td>15h–19h</td><td><span class="ck"></span></td></tr>
+            <tr><td>Decoração + espumante</td><td>R$ 149</td><td>R$ 55</td><td>2 h antes</td><td><span class="ck"></span></td></tr>
+            <tr><td>Café da manhã no quarto</td><td>R$ 70</td><td>R$ 25</td><td>7h–10h</td><td><span class="ck"></span></td></tr>
+            <tr><td>Passeio de barco (parceiro)</td><td>R$ 120</td><td>15% p/ hotel</td><td>manhã</td><td><span class="ck n"></span></td></tr>
+          </table>
+          <div class="ft2"><span class="add">+ adicionar item</span><span class="nx">Próximo bloco →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+<!-- 5 PLAYBOOK -->
+<section class="slide" aria-label="Playbook">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb">04 · O que você recebe · playbook</span></div>
+  <div class="sbody">
+    <div class="two" style="grid-template-columns:680px 1fr;gap:30px">
+      <div class="pbwrap">
+        <div class="pbook"><div class="top"></div><small>Seu Hotel</small><b>Playbook do Balcão</b><span>Os 7 tempos do check&#8209;in, as ofertas e as falas da sua recepção.</span><em>PDF · 16 páginas</em></div>
+        <div class="spread">
+          <div><span class="cp">Capítulo 2 · Os 7 tempos</span><h6>Tempo 3 · O upgrade</h6>
+            <div class="q">“Hoje eu tenho a suíte com hidro livre. Para vocês fica R$ 180 a mais por noite. Querem dar uma olhada?”</div>
+            <div class="r"><b>Quando:</b> enquanto confere a tarifa no PMS.<br><b>Preço:</b> a diferença que o PMS mostra hoje.<br><b>Se recusar:</b> agradece e segue para o tempo 4.</div><span class="num">8</span></div>
+          <div><span class="cp">Capítulo 5 · Objeções</span><h6>“Está caro”</h6>
+            <div class="q">“Entendo! Se preferirem algo mais simples, deixo um espumante gelado no quarto por R$ 149.”</div>
+            <div class="r"><b>Por quê:</b> a versão menor mantém a porta aberta sem insistir.<br><b>Nunca:</b> dar desconto no upgrade no balcão.<br><b>Depois:</b> não repetir a oferta na estadia.</div><span class="num" style="right:20px">13</span></div>
+        </div>
+      </div>
+      <div>
+        <h2 style="font-size:30px">O Playbook do Balcão, <b>com o nome e os preços do seu hotel.</b></h2>
+        <div class="chap">
+          <div><i>1</i>A regra de hospitalidade</div><div><i>2</i>Os 7 tempos</div>
+          <div><i>3</i>As ofertas por perfil</div><div><i>4</i>Estadia e check-out</div>
+          <div><i>5</i>12 objeções</div><div><i>6</i>Como lançar no PMS</div>
+          <div><i>7</i>A comissão da recepção</div><div><i>8</i>Mensagens no WhatsApp</div>
+        </div>
+        <div class="note"><b>Junto:</b> o Cardápio de Ofertas em planilha, com preço, custo, margem e o código de cada oferta no PMS.</div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+<!-- 6 SETE TEMPOS -->
+<section class="slide" aria-label="Os 7 tempos">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb">05 · O coração do playbook</span></div>
+  <div class="sbody">
+    <h2>Sete tempos. <b>A venda acontece enquanto a FNRH é preenchida.</b></h2>
+    <div class="lane">
+      <div class="lb">Mãos</div>
+      <div class="h"><strong>Chegada</strong>Localiza a reserva no PMS</div>
+      <div class="h"><strong>Documento</strong>Digita os dados da FNRH</div>
+      <div class="h"><strong>Quarto</strong>Confere a tarifa</div>
+      <div class="h"><strong>Pagamento</strong>Passa cartão e caução</div>
+      <div class="h"><strong>Se recusou</strong>Mesmo momento</div>
+      <div class="h"><strong>Chave</strong>Explica café e check-out</div>
+      <div class="h"><strong>Despedida</strong>Pede o WhatsApp</div>
+      <div></div><div class="rail"></div>
+      <div class="n" style="grid-column:2;grid-row:2"><b style="background:var(--disc)">1</b></div>
+      <div class="n" style="grid-column:3;grid-row:2"><b style="background:var(--disc)">2</b></div>
+      <div class="n" style="grid-column:4;grid-row:2"><b style="background:var(--up)">3</b></div>
+      <div class="n" style="grid-column:5;grid-row:2"><b style="background:var(--cross)">4</b></div>
+      <div class="n" style="grid-column:6;grid-row:2"><b style="background:var(--down)">5</b></div>
+      <div class="n" style="grid-column:7;grid-row:2"><b style="background:var(--up)">6</b></div>
+      <div class="n" style="grid-column:8;grid-row:2"><b style="background:var(--bridge)">7</b></div>
+      <div class="lb">Fala</div>
+      <div class="f" style="border-color:rgba(126,147,176,.5)">“É a primeira vez de vocês aqui?”</div>
+      <div class="f" style="border-color:rgba(126,147,176,.5)">“Vieram comemorar algo ou é descanso?”</div>
+      <div class="f" style="border-color:rgba(36,213,255,.55)">“Hoje tenho a suíte com hidro livre. Querem ver?”</div>
+      <div class="f" style="border-color:rgba(61,203,142,.55)">“Para casal, o jantar a dois de hoje está lindo.”</div>
+      <div class="f" style="border-color:rgba(245,178,25,.55)">“Ou deixo um espumante gelado no quarto.”</div>
+      <div class="f" style="border-color:rgba(36,213,255,.55)">“Querem ficar até as 15h? Me avisem que eu confiro.”</div>
+      <div class="f" style="border-color:rgba(255,138,168,.55)">“Posso salvar o WhatsApp de vocês aqui na recepção?”</div>
+      <div class="lb">Função</div>
+      <div class="fn" style="color:var(--disc);background:rgba(126,147,176,.12)">Descobrir</div>
+      <div class="fn" style="color:var(--disc);background:rgba(126,147,176,.12)">Perfil</div>
+      <div class="fn" style="color:var(--up);background:rgba(36,213,255,.1)">Upsell</div>
+      <div class="fn" style="color:var(--cross);background:rgba(61,203,142,.1)">Cross-sell</div>
+      <div class="fn" style="color:var(--down);background:rgba(245,178,25,.1)">Downsell</div>
+      <div class="fn" style="color:var(--up);background:rgba(36,213,255,.1)">Late</div>
+      <div class="fn" style="color:var(--bridge);background:rgba(255,138,168,.1)">Contato</div>
+    </div>
+    <div class="after"><b>Regra da casa:</b><span class="pill">só oferece o que combina com o motivo da viagem</span><span class="pill">uma recusa encerra aquele tempo</span><span class="pill">venda lançada no PMS em 20 segundos</span></div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+<!-- 7 OFERTAS POR PERFIL -->
+<section class="slide" aria-label="Ofertas por perfil">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb">06 · As ofertas do seu hotel</span></div>
+  <div class="sbody">
+    <h2>A sua ficha vira <b>uma escada de ofertas para cada hóspede.</b></h2>
+    <div class="mx">
+      <div class="mxn">Valores de exemplo. O upgrade usa a diferença do dia no PMS.</div>
+      <div class="ch" style="border-color:var(--up);color:var(--up)">Upsell · principal</div>
+      <div class="ch" style="border-color:var(--down);color:var(--down)">Downsell · se recusar</div>
+      <div class="ch" style="border-color:var(--cross);color:var(--cross)">Cross-sell · complemento</div>
+      <div class="rh"><b>Casal</b><i>comemoração, lua de mel</i></div>
+      <div class="c">Suíte com hidro <b style="color:var(--up)">+R$ 180/noite</b></div>
+      <div class="c">Decoração + espumante <b style="color:var(--down)">R$ 149</b></div>
+      <div class="c">Jantar a dois <b style="color:var(--cross)">R$ 260</b></div>
+      <div class="rh"><b>Família</b><i>com crianças</i></div>
+      <div class="c">Chalé família <b style="color:var(--up)">+R$ 220/noite</b></div>
+      <div class="c">Kit criança no quarto <b style="color:var(--down)">R$ 60</b></div>
+      <div class="c">Passeio de parceiro <b style="color:var(--cross)">R$ 120/pessoa</b></div>
+      <div class="rh"><b>Descanso</b><i>casal ou sozinho</i></div>
+      <div class="c">Suíte com vista <b style="color:var(--up)">+R$ 150/noite</b></div>
+      <div class="c">Café da manhã no quarto <b style="color:var(--down)">R$ 70</b></div>
+      <div class="c">Massagem <b style="color:var(--cross)">R$ 220</b></div>
+      <div class="rh"><b>Baixa temporada</b><i>quarto sobrando</i></div>
+      <div class="c">Noite extra com preço especial <b style="color:var(--up)">R$ 390</b></div>
+      <div class="c">Late check-out até 15h <b style="color:var(--down)">R$ 120</b></div>
+      <div class="c">Jantar na noite extra <b style="color:var(--cross)">R$ 140</b></div>
+      <div class="rh"><b>Feriado lotado</b><i>sem quarto para upgrade</i></div>
+      <div class="c">Jantar degustação <b style="color:var(--up)">R$ 290</b></div>
+      <div class="c">Kit no quarto <b style="color:var(--down)">R$ 89</b></div>
+      <div class="c">Piscina até 16h após a saída <b style="color:var(--cross)">R$ 60</b></div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+<!-- 9 CARTÃO FRENTE E VERSO -->
+<section class="slide" aria-label="Cartão do Balcão">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb">07 · O que fica no balcão</span></div>
+  <div class="sbody">
+    <h2>O que fica no balcão, <b>na frente e no verso.</b></h2>
+    <div class="fv2">
+      <div class="side"><div class="lab"><span>Frente · o roteiro</span><span>A5 · 148 × 210 mm</span></div>
+        <div class="paper big5"><h5>Os 7 tempos do check-in <small>SEU HOTEL</small></h5>
+          <div class="trow"><i style="background:#7E93B0">1</i><strong>Chegada</strong>“É a primeira vez de vocês aqui?”</div>
+          <div class="trow"><i style="background:#7E93B0">2</i><strong>Documento</strong>“Vieram comemorar algo ou é descanso?”</div>
+          <div class="trow"><i style="background:#24D5FF">3</i><strong>Quarto</strong>“Hoje tenho a suíte com hidro livre. Querem ver?”</div>
+          <div class="trow"><i style="background:#3DCB8E">4</i><strong>Pagamento</strong>A experiência do perfil (veja o verso)</div>
+          <div class="trow"><i style="background:#F5B219">5</i><strong>Se recusou</strong>A versão menor, uma vez só</div>
+          <div class="trow"><i style="background:#24D5FF">6</i><strong>Chave</strong>“Querem ficar até as 15h? Me avisem que eu confiro.”</div>
+          <div class="trow"><i style="background:#FF8AA8">7</i><strong>Despedida</strong>“Posso salvar o WhatsApp de vocês aqui na recepção?”</div>
+          <div class="rule">Uma recusa encerra o tempo. Hóspede cansado ou com criança no colo: pule para o 6.</div>
+        </div>
+      </div>
+      <div class="side"><div class="lab"><span>Verso · ofertas e objeções</span><span>editável no Canva pelo hotel</span></div>
+        <div class="paper big5"><h5>Ofertas por perfil <small>VERSÃO 1</small></h5>
+          <div class="esc">
+            <div class="h">Perfil</div><div class="h">Ofereça</div><div class="h">Se recusar</div>
+            <div class="p">Casal</div><div>Suíte com hidro · diferença do PMS</div><div>Espumante · R$ 149</div>
+            <div class="p">Família</div><div>Chalé família · +R$ 220</div><div>Kit criança · R$ 60</div>
+            <div class="p">Descanso</div><div>Massagem · R$ 220</div><div>Café no quarto · R$ 70</div>
+          </div>
+          <div class="obj"><div class="t">Se o hóspede disser</div>
+            <div class="o"><b>“Vou pensar.”</b><span>“Claro! Se ainda estiver livre, é só me chamar.”</span></div>
+            <div class="o"><b>“Está caro.”</b><span>“Entendo. Tem a versão mais simples: espumante no quarto.”</span></div>
+            <div class="o"><b>“Não, obrigado.”</b><span>“Imagina! Bom descanso.” E segue para o tempo 6.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+<!-- 9 MENSAGENS PARA O HÓSPEDE -->
+<section class="slide" aria-label="Mensagens para o hóspede">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb">08 · O que chega ao hóspede</span></div>
+  <div class="sbody">
+    <div class="cert">
+      <div>
+        <h2>Para o hóspede, nada de papel. <b>Três mensagens no WhatsApp.</b></h2>
+        <p class="sub" style="font-size:15px">Textos prontos no playbook, com o jeito do seu hotel. A recepção troca o nome e envia do WhatsApp do hotel.</p>
+        <div class="flow">
+          <div class="stp"><div class="dy">Antes</div><div><b>Um dia antes da chegada</b><i>Oferece o upgrade enquanto ainda há quarto livre, sem fila e sem pressa.</i></div></div>
+          <div class="stp"><div class="dy">Chegou</div><div><b>Depois do check-in</b><i>Wi-Fi, horários e o canal da recepção. Sem oferta: quem recusou no balcão não ouve de novo.</i></div></div>
+          <div class="stp"><div class="dy">Saiu</div><div><b>Depois do check-out</b><i>Obrigado, pedido de avaliação e, para quem aceitou novidades, um benefício na reserva direta.</i></div></div>
+        </div>
+        <div class="note"><b>Hóspede de OTA sem telefone na reserva:</b> recebe só as mensagens 2 e 3, depois de autorizar o contato no tempo 7.</div>
+      </div>
+      <div class="phone">
+        <div class="ph"><div class="av"></div><div><b>Seu Hotel · recepção</b><i>WhatsApp do hotel</i></div></div>
+        <span class="wt2">1 dia antes</span>
+        <div class="bub me">Oi, Marina! Amanhã vocês chegam. A suíte com hidro ficou livre: +R$&nbsp;180 por noite. Querem que eu reserve?</div>
+        <div class="bub ai">Queremos sim!</div>
+        <span class="wt2">no check-in</span>
+        <div class="bub me">Bem-vindos, Marina e Paulo! Wi-Fi: SeuHotel, senha 1234. Café das 7h30 às 10h30. Precisando, é só chamar aqui.</div>
+        <span class="wt2">depois do check-out</span>
+        <div class="bub me">Obrigada pela visita! Se puderem, contem como foi no Google. Na próxima, reservando por aqui, o café da primeira manhã é no quarto, por nossa conta.</div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+<!-- 10 CERTIFICAÇÃO -->
+<section class="slide" aria-label="Treino e certificação">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb">09 · Treino e certificação</span></div>
+  <div class="sbody">
+    <div class="cert">
+      <div>
+        <h2>Cada pessoa da recepção certificada. <b>Sem você treinar.</b></h2>
+        <div class="flow">
+          <div class="before"><b>Hoje</b><span>O dono ensina tudo de novo a cada troca. O que não ensina, a pessoa não vende.</span></div>
+          <div class="stp"><div class="dy">Dia 15</div><div><b>Duas aulas ao vivo</b><i>Os 7 tempos, as ofertas do hotel e a regra de hospitalidade. Ficam gravadas.</i></div></div>
+          <div class="stp"><div class="dy">Dia 17</div><div><b>Check-in simulado em áudio</b><i>Grava no WhatsApp um check-in de um casal que veio comemorar.</i></div></div>
+          <div class="stp"><div class="dy">24 h</div><div><b>Nota e correção</b><i>A IA confere os 7 tempos e o especialista revisa a nota.</i></div></div>
+          <div class="stp"><div class="dy">Dia 21</div><div><b>Certificada</b><i>Você só recebe o aviso no grupo.</i></div></div>
+        </div>
+        <div class="note"><b>Entrou gente nova depois?</b> Assiste às aulas gravadas e faz a certificação avulsa, sem você parar para ensinar.</div>
+      </div>
+      <div class="phone">
+        <div class="ph"><div class="av"></div><div><b>Certificação · Balcão</b><i>recepção do Seu Hotel</i></div></div>
+        <div class="bub ai">Simule o check-in da Marina e do Paulo, que vieram comemorar 10 anos de casados. Pode gravar.</div>
+        <div class="bub me"><div class="wave" id="wave"></div><div style="font-size:11px;opacity:.75;margin-top:4px">2:48</div></div>
+        <div class="bub ai">Nota <span class="score">8,5</span>
+          <div class="rub"><span style="background:#3DCB8E">1</span><span style="background:#3DCB8E">2</span><span style="background:#3DCB8E">3</span><span style="background:#3DCB8E">4</span><span style="background:#3DCB8E">5</span><span style="background:#3DCB8E">6</span><span style="background:#FF8A6A">7 ✗</span></div>
+          <div style="margin-top:8px">Faltou pedir o contato no tempo&nbsp;7. Tente: “Posso salvar o WhatsApp de vocês aqui na recepção?”</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+<!-- 11 TODO MÊS -->
+<section class="slide" aria-label="Depois da implantação">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb">10 · Depois da implantação</span></div>
+  <div class="sbody">
+    <h2>A recepção vende porque ganha junto. <b>Você vê porque está no PMS.</b></h2>
+    <div class="month">
+      <div class="rhy">
+        <div class="rh2"><span class="w">Comissão</span><div><b>A regra que mantém o roteiro vivo</b><span>Um percentual do extra do mês, dividido igual entre a recepção. Uma conta só.</span></div></div>
+        <div class="rh2"><span class="w">PMS</span><div><b>Cada oferta com um código</b><span>O relatório sai do seu sistema. Se o PMS não lança por código, a recepção usa a planilha do turno.</span></div></div>
+        <div class="rh2"><span class="w">Dia 51</span><div><b>Revisão com o seu relatório</b><span>Trocamos a oferta que não vende e recertificamos quem ficou para trás.</span></div></div>
+        <div class="rh2"><span class="w">Se precisar</span><div><b>Avulsos, sem mensalidade</b><span>Recepcionista nova certificada ou cardápio novo para a temporada.</span></div></div>
+      </div>
+      <div class="dash"><span class="tg">revisão do dia 51 · números fictícios</span>
+        <div class="k">Receita extra por check-in</div>
+        <div class="big">R$ 15<small> por check-in</small></div>
+        <div class="st3"><div><b>R$ 2.250</b><span>extra lançado em 30 dias</span></div><div><b>15</b><span>ofertas aceitas em 30 dias</span></div><div><b>R$ 0</b><span>nos 30 dias antes, sem código</span></div></div>
+        <div class="k" style="margin-top:16px">Por recepcionista · se o PMS lança por usuário</div>
+        <div class="hb"><span>Recepcionista A</span><div class="t"><i style="width:92%"></i></div><b>R$ 900</b></div>
+        <div class="hb"><span>Recepcionista B</span><div class="t"><i style="width:77%"></i></div><b>R$ 750</b></div>
+        <div class="hb"><span>Recepcionista C</span><div class="t"><i style="width:61%"></i></div><b>R$ 600</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+<!-- 12 COMO COMEÇA -->
+<section class="slide" aria-label="Como começa">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb">11 · Como começa</span></div>
+  <div class="sbody">
+    <h2>Implantação: <b>em 21 dias a recepção está treinada e certificada.</b></h2>
+    <div class="lan">
+      <div class="deliv">
+        <div class="dl"><span class="n">ENTREGA 01</span><h3>Ficha e cardápio</h3><p>Ficha preenchida, conversa de 45 minutos e o cardápio de ofertas aprovado por você.</p></div>
+        <div class="dl"><span class="n">ENTREGA 02</span><h3>Playbook e mensagens</h3><p>PDF com os 7 tempos, as ofertas, as objeções, a comissão e as mensagens de WhatsApp.</p></div>
+        <div class="dl"><span class="n">ENTREGA 03</span><h3>Cartão do Balcão</h3><p>A5 frente e verso com a sua marca, pronto para imprimir e deixar junto do teclado.</p></div>
+        <div class="dl"><span class="n">ENTREGA 04</span><h3>Recepção certificada</h3><p>Duas aulas ao vivo, certificação de cada pessoa e o guia para cadastrar as ofertas no PMS.</p></div>
+      </div>
+      <div class="gar"><div class="p">Dia 51</div><div class="lb">revisão incluída</div>
+        <h4>Lemos o relatório do seu PMS.</h4>
+        <p>Trocamos a oferta que não vende, ajustamos preço e recertificamos quem ficou para trás.</p>
+        <div class="yl">O que você faz</div>
+        <ul><li>Preenche a ficha e conversa 45 min</li><li>Aprova o cardápio e a comissão</li><li>Libera a equipe para 2 aulas</li><li>Manda o relatório de extras 2 vezes</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+<!-- 13 QUANDO SE PAGA -->
+<section class="slide" aria-label="Quando se paga">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb">12 · Quando se paga</span></div>
+  <div class="sbody">
+    <h2>A conta é do seu hotel. <b>Coloque os seus números.</b></h2>
+    <div class="calc">
+      <div class="inpanel"><h4>Os números do hotel</h4>
+        <div class="fld"><label>Check-ins por mês <output id="o-ci">150</output></label><input type="range" id="i-ci" min="30" max="600" step="10" value="150"></div>
+        <div class="fld"><label>Hóspedes que aceitam algo <output id="o-pc">10%</output></label><input type="range" id="i-pc" min="2" max="40" step="1" value="10"></div>
+        <div class="fld"><label>Valor médio da oferta <output id="o-tk">R$ 150</output></label><input type="range" id="i-tk" min="50" max="600" step="10" value="150"></div>
+        <div class="hint">O percentual é uma hipótese escolhida com você. A partir do mês 1, o número real sai do PMS.</div>
+      </div>
+      <div class="hero">
+        <div class="k">Receita extra por mês</div>
+        <div class="hb2" id="o-rs">R$ 2.250<small> /mês</small></div>
+        <p id="o-x">A implantação (R$ 2.990, em validação) se paga em 1,3 mês.</p>
+        <div class="cmp">
+          <div class="r"><span>Extra por mês</span><div class="t"><i id="b-rs" style="background:var(--grad);color:#fff"></i></div></div>
+          <div class="r"><span>Implantação</span><div class="t"><i id="b-mo" style="background:#F5B219">R$ 2.990</i></div></div>
+        </div>
+        <div class="sent">Dezessete upgrades de R$ 180 pagam a implantação. <b>Depois, a margem de cada extra fica no hotel.</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+<!-- 14 INVESTIMENTO -->
+<section class="slide" aria-label="Investimento">
+  <div class="shead"><span class="logo"><i></i>KOMPLEXA</span><span class="eb">13 · Investimento</span></div>
+  <div class="sbody">
+    <div class="pw">
+      <span class="float" style="left:60px;top:50px;--r:-7deg;background:#F5B219;color:#1a1200">Playbook</span>
+      <span class="float" style="right:70px;top:80px;--r:6deg">Cartão do Balcão</span>
+      <span class="float" style="left:90px;bottom:90px;--r:5deg;background:#24D5FF;color:#06111F">Certificação</span>
+      <span class="float" style="right:80px;bottom:70px;--r:-5deg;background:#1670C3;color:#fff">Revisão no dia 51</span>
+      <div class="pcard"><span class="tag">Balcão que Vende</span>
+        <h3>Recepção que vende upgrade e experiência</h3><div class="who">para pousadas e hotéis com recepção própria</div>
+        <div class="prices"><div><div class="k">Implantação única · 21 dias</div><b>R$ 2.990</b></div><div><div class="k">Ou parcelado</div><b>R$ 997<small> × 3</small></b></div></div>
+        <ul><li>Ficha do hotel e cardápio de ofertas</li><li>Playbook do Balcão em PDF</li><li>Cartão do Balcão com a sua marca</li><li>Mensagens de WhatsApp prontas</li><li>2 aulas ao vivo e certificação</li><li>Guia e call para os códigos no PMS</li><li>Plano de comissão da recepção</li><li>Revisão com o seu PMS no dia 51</li></ul>
+        <div class="addon"><span>Depois, só se precisar:</span> recepcionista nova certificada <b>R$ 290</b> · ofertas novas para a temporada <b>R$ 690</b></div>
+        <div class="cta"><span class="fine">Preços em validação nas primeiras propostas · sem mensalidade</span><span class="btnp">Quero o Balcão →</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="pg"></span></div>
+</section>
+
+</div></div>
+<div class="ctrl"><button id="prev" aria-label="Anterior">←</button><span id="count"></span><button id="next" aria-label="Próximo">→</button></div>
+
+<script>
+(function(){
+  var QA=/[?&]qa/.test(location.search); if(QA)document.documentElement.classList.add('qa');
+  /* QR ilustrativo */
+  [].forEach.call(document.querySelectorAll('[data-qr]'),function(q){
+    var seed=+q.getAttribute('data-qr')*31,h='';
+    for(var y=0;y<17;y++)for(var x=0;x<17;x++){
+      var on, fin=(x<5&&y<5)||(x>11&&y<5)||(x<5&&y>11);
+      if(fin){var bx=x>11?x-12:x,by=y>11?y-12:y;on=(bx===0||bx===4||by===0||by===4)||(bx===2&&by===2);}
+      else if((x===5||x===11)&&y<6||(y===5||y===11)&&x<6||(x===11&&y>11&&false)){on=false;}
+      else on=((x*7+y*13+seed+x*y*3)%5)<2;
+      h+='<i'+(on?'':' class="o"')+'></i>';
+    }
+    q.innerHTML=h;
+  });
+  var w=document.getElementById('wave'),s='';for(var k=0;k<34;k++){s+='<i style="height:'+(6+Math.round(18*Math.abs(Math.sin(k*1.7)*Math.cos(k*.45))))+'px"></i>'}w.innerHTML=s;
+  /* calculadora */
+  var brl=function(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')};
+  var ci=document.getElementById('i-ci'),pc=document.getElementById('i-pc'),tk=document.getElementById('i-tk'),MO=2990;
+  function up(){var r=ci.value*pc.value/100*tk.value;
+    document.getElementById('o-ci').textContent=ci.value;document.getElementById('o-pc').textContent=pc.value+'%';document.getElementById('o-tk').textContent=brl(tk.value);
+    document.getElementById('o-rs').innerHTML=brl(r)+'<small> /mês</small>';
+    var m=MO/r;document.getElementById('o-x').textContent='A implantação (R$ 2.990, em validação) se paga '+(m<1?'em menos de 1 mês.':'em '+m.toLocaleString('pt-BR',{maximumFractionDigits:1})+(m<2?' mês.':' meses.'));
+    var mx=Math.max(r,MO),b=document.getElementById('b-rs');b.style.width=(r/mx*100)+'%';b.textContent=brl(r);document.getElementById('b-mo').style.width=(MO/mx*100)+'%';}
+  [ci,pc,tk].forEach(function(e){e.addEventListener('input',up)});up();
+  /* navegação */
+  var all=[].slice.call(document.querySelectorAll('.slide')),idx=0,vp=document.getElementById('vp'),deck=document.getElementById('deck');
+  function fit(){var pad=QA?0:24;deck.style.transform='scale('+Math.min((vp.clientWidth-pad)/1280,(vp.clientHeight-pad)/720)+')'}
+  function show(i){idx=Math.max(0,Math.min(all.length-1,i));all.forEach(function(s,k){s.classList.toggle('on',k===idx)});
+    [].forEach.call(document.querySelectorAll('.sfoot .pg'),function(p){p.textContent=(idx+1)+' / '+all.length});
+    document.getElementById('count').textContent=(idx+1)+' / '+all.length;try{history.replaceState(null,'','#s'+(idx+1))}catch(e){}}
+  document.getElementById('prev').onclick=function(){show(idx-1)};document.getElementById('next').onclick=function(){show(idx+1)};
+  document.addEventListener('keydown',function(e){var a=document.activeElement;if(a&&a.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(idx+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(idx-1)}});
+  var sx=null;vp.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});vp.addEventListener('touchend',function(e){if(sx===null||e.target.tagName==='INPUT')return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(idx+(dx<0?1:-1));sx=null});
+  addEventListener('resize',fit);
+  var h=parseInt((location.hash||'').replace('#s',''),10);fit();show(isNaN(h)?0:h-1);
+})();
+</script>
+<script src="/d/rastreio.js" defer></script>
+</body>
+</html>
